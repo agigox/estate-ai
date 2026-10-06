@@ -1,0 +1,503 @@
+# Project Context
+
+## Latest checkpoint — 2026-10-06
+
+- Decided by the user: prioritize product V1 over completing the MLCC course. Scope: France, Yvelines (78), apartments and houses, sale-price estimation.
+- Active sequence: real data and evaluated model → FastAPI → Next.js frontend → deployment. Hosting, budget, and provisioning remain undecided; no commit authorized.
+- Milestone 05 remains in progress but paused; Milestones 06–12 are deferred, not completed. Resume when the user says “on reprend les milestones”, starting with unfinished 05 work.
+- Repository-verified: categorical generator and CSV exist; the saved 05 notebook currently contains only the initial toy DataFrame. Cleaning to 399 rows and the 319/80 split were reported in conversation, not verified in the saved notebook. Encoding/training/evaluation remain unverified.
+- Selected source for investigation: DGFiP DVF via data.gouv.fr's geolocated departmental CSVs, Licence Ouverte 2.0. Source review and proposed acquisition/cleaning plan: `docs/dvf-yvelines-plan.md`.
+- Repository-verified: DVF 2025 department 78 downloaded to ignored `data/raw/dvf/2026-10-06/2025/78.csv.gz`; 54,134 rows, 40 columns, 20,924 mutation IDs; all 12 months represented. Provenance/hash and initial quality findings recorded in `docs/dvf-yvelines-plan.md`.
+- Implemented conservative extraction in `data/prepare_dvf.py`; six unit tests pass. 2025 review candidates: 4,062 sales (3,414 houses, 648 apartments); raw source hash unchanged. Multirow/multi-lot sales are excluded, creating material selection bias.
+- Next: review candidate coverage and exceptional prices before earlier-year acquisition/training. Candidate file is not production-ready; no trained real-data model, API, frontend, or deployment. No Figma or Notion changes in this checkpoint.
+- V1 does not claim good-deal probability: transaction prices do not supply validated profitability labels. Preserve synthetic experiments separately.
+
+## Previous checkpoint — Milestone 04, 2026-10-06
+
+- Milestone 04 Numerical Data implementation reviewed and reproduced from a clean kernel.
+- User reported completing Working with Numerical Data; notes read in Notion Data module: https://app.notion.com/p/3e99244020c6806ba7fed1ae2cf1d41a.
+- Cleaned copy excludes one non-positive price: 399 rows; original CSV preserved. No missing values or exact duplicates.
+- Split: 319 training / 80 test rows; training-only Z-score statistics reused for test and inference.
+- Raw log loss: 0.257874929579486; scaled: 0.26966782270367917. Scaling did not improve test loss in this experiment.
+- Scaled-model example: 72 m² / €220,000 → 31.024799086497% good-deal probability.
+- Changing the dataset before re-splitting changes test membership; do not compare directly with Milestone 03 scores.
+- Learning status: training-statistic reuse required explanation; independent conceptual mastery remains unverified.
+- README: `milestones/04-numerical-data/README.md`. English Notion updated and re-fetched successfully with original notes preserved; implementation and documentation complete.
+- Figma: no new user-facing flow and no production model replacement; no edit needed.
+- Next: Working with Categorical Data, then Milestone 05 challenge. Translations optional; no commit authorized.
+- Keep MLCC modules separate from engineering additions such as real-data acquisition, API/frontend, RAG, and AWS deployment.
+
+## Previous checkpoint — 2026-09-25
+
+- Milestone 03 Classification implementation is complete and clean-kernel results reproduced; see `milestones/03-classification/README.md`.
+- Default-threshold counts: TN=64, FP=3, FN=2, TP=11. Accuracy=93.75%, precision≈78.57%, recall≈84.62%, F1≈81.48%, ROC-AUC≈0.961.
+- Lowering the threshold to 30% produces TP=12 and FP=8: higher recall, lower precision. This is an educational comparison, not a validated threshold choice.
+- Figma decision: no change needed for this evaluation-only milestone.
+- Learning status: user completed the practical calculations; naming FP/FN required support. Threshold tradeoff was explained with actual results; do not claim independent mastery of every concept.
+- English Classification Notion notes enriched and fetched again successfully; original course content preserved. Implementation and documentation are complete.
+- Next learning step: Milestone 04 Numerical Data, full course module and exercises before implementation.
+- Communication preference: concise Moroccan Darija, technical terms and code comments in English. On return, state current milestone and the immediate next step.
+- Roadmap remains numerical/categorical data → generalization → real data → reusable inference/API/frontend → deployment, with neural networks, embeddings and LLM capabilities in the broader plan. V1/V2 separation was suggested, not formally approved.
+- No commit authorized; translations remain optional.
+
+## Status labels
+
+- **Confirmed in conversation:** The user reported or showed this result during the project work.
+- **Decided:** The direction was agreed, but implementation may not exist yet.
+- **Discussed:** A possible future feature or architecture; not a commitment.
+- **Verify in repository:** The conversation cannot prove the current filesystem state.
+
+The repository is the source of truth. It was audited at `/Users/aminetabou/Work/real-estate-ai` on 2026-08-30. The audit was read-only; the user's uncommitted work was preserved.
+
+## Repository audit snapshot
+
+### Confirmed from repository
+
+- Repository root: `/Users/aminetabou/Work/real-estate-ai`.
+- Git branch: `master`.
+- HEAD: `8acbf8c feat: add linear regression property price predictor`.
+- `data/properties.csv` has 200 data rows plus its header and no missing values in `surface_m2` or `price`.
+- `data/populate.py` deterministically generates the documented dataset and writes it beside the script.
+- `notebooks/01-linear-regression.ipynb` contains the train/test split, model training, metrics, plot, and 72 m² prediction.
+- `milestones/01-linear-regression/README.md` exists with the rounded Milestone 01 results and their interpretation.
+- The clean verification reproduced all reported Milestone 01 values exactly.
+- Installed versions in `.venv`: NumPy 2.2.6, Pandas 2.3.3, Matplotlib 3.10.9, and scikit-learn 1.7.2.
+
+### Uncommitted state observed
+
+- Modified: `notebooks/01-linear-regression.ipynb`.
+- Untracked: `api/`, `milestones/`, and `requirements.txt`.
+- These changes belong to the user and must not be discarded.
+
+### Confirmed repository state after Milestone 01 cleanup
+
+- Root `README.md` documents current status, setup, structure, workflow, and roadmap without claiming future features are implemented.
+- `requirements.txt` pins the four verified runtime libraries used by Milestone 01.
+- `.gitignore` covers the virtual environment, notebook checkpoints, Python bytecode/cache, and macOS metadata.
+- `api/main.py` is empty; no API is implemented.
+- `data/populate.csv` is an empty, apparently accidental file; do not delete it without user authorization.
+- `src/`, `models/`, `tests/`, `web/`, and `infrastructure/` exist as empty target-architecture directories.
+- The notebook is organized into explanatory cells, includes statistics, missing-value inspection, relationship exploration, training, evaluation, a sorted regression line, manual prediction, and interpretation.
+- The milestone README documents data generation, split, MSE, least-squares behavior, limitations, and the user-facing capability.
+
+## Project identity and goal
+
+### Confirmed in conversation
+
+- Working name: **Real Estate AI Intelligence Platform**; earlier wording included **Smart Real Estate Price & Investment Analyzer** and `real-estate-ai` / `real-estate-ml`.
+- The user is an experienced React, Next.js, and TypeScript developer learning Python, ML, LLMs, and AI engineering through hands-on work.
+- The project exists to turn each Google Machine Learning Crash Course (MLCC) module into a capability in one evolving portfolio application.
+- The learning objective is as important as the product: the user must be able to explain each concept through code and results they produced.
+- A second objective is preparation for an AWS AI certification, using AWS only when a service has a real architectural purpose.
+
+### Decided
+
+- Final product intent: estimate property values, identify potentially attractive listings, compare properties, and explain results in natural language.
+- Build incrementally: local notebook experiments first, reusable Python code later, then a Python API, Next.js UI, and justified AWS deployment.
+- Preserve one continuous repository and Git history rather than creating unrelated tutorial projects.
+
+### Discussed target capabilities
+
+- Property price prediction using regression.
+- Deal probability and classification such as good deal, normal, or expensive.
+- Numerical and categorical real-estate feature processing.
+- Model comparison, including a neural-network model.
+- Semantic search over property text using embeddings.
+- Natural-language property analysis using an LLM and potentially RAG.
+- Production training, inference, model versioning, deployment, monitoring, and responsible-AI analysis.
+
+## Evolution of the project
+
+1. The user wanted to move from frontend engineering toward AI engineering through practical coding rather than theory-only study.
+2. Google MLCC was selected as the conceptual curriculum, with StatQuest used only when an explanation is needed.
+3. A single real-estate project was chosen so each MLCC chapter adds a visible capability.
+4. AWS certification preparation was added as an explicit objective.
+5. A Figma North Star was created before development because the user prefers to establish foundations and see the target product.
+6. Milestone 01 implemented a deliberately simple one-feature linear-regression experiment.
+7. The workflow was expanded so every completed milestone ends with Figma, README, and Notion updates before the Git commit.
+
+## Learning and milestone workflow
+
+### Decided workflow
+
+Current exception approved on 2026-10-06: pause the course and deliver the Yvelines V1 first. The learning workflow below resumes on user request; evaluation and leakage prevention still apply to product work.
+
+`Learn complete MLCC module → receive project challenge → user implements → review/debug → verify conceptual understanding → update current-milestone Figma → create/update milestone README → finalize English Notion notes → optionally create Arabic and French Notion translations → Git commit → next module`
+
+- Do not interrupt the course after every subsection; finish the full module and its exercises first.
+- Do not immediately provide finished code. Start with requirements or a challenge, then hints, then direct assistance when blocked.
+- Keep the learning method unchanged unless the user explicitly changes it.
+- Each milestone must document real results and interpretations, not aspirational numbers.
+- English milestone notes are the source of truth.
+- After the English milestone page is finalized, optionally create complete Arabic and French translations as its child pages.
+- The language profile is Arabic 10/10, French 8/10, and English 6/10; Arabic is the primary comprehension aid and French is secondary.
+- Preserve code, formulas, metrics, API names, and identifiers unchanged in translations.
+- The optional translation step must not block milestone completion.
+
+### Planned MLCC-to-product roadmap
+
+| Milestone | MLCC topic | Intended project capability | Status |
+|---|---|---|---|
+| 01 | Linear Regression | Predict price from `surface_m2` | Confirmed complete in conversation; verify repo |
+| 02 | Logistic Regression | Deal probability | Repository, Figma, and English Notion verified complete |
+| 03 | Classification | Deal class and classification metrics | Implemented and clean-kernel verified; see latest checkpoint |
+| 04 | Numerical Data | Clean price, inspect distributions, scale surface/price | Implemented and clean-kernel verified; see latest checkpoint |
+| 05 | Categorical Data | Location, property type, energy rating | In progress, paused for V1; saved implementation incomplete |
+| 06 | Datasets, Generalization, Overfitting | Train/validation/test pipeline and regularization | Deferred for V1 |
+| 07/08 | Neural Networks | Neural price model and comparison | Discussed; numbering varied in conversation |
+| Later | Embeddings | Vector representation and semantic retrieval | Discussed |
+| Later | LLMs | Natural-language property analysis | Discussed |
+| Later | Production ML | AWS deployment, serving, monitoring | Discussed target |
+| Later | AutoML | Compare an automated approach | Mentioned once; verify whether retained |
+| Later | Fairness | Bias, limitations, responsible-AI analysis | Decided as a roadmap objective |
+
+The exact current Google MLCC module names and ordering can change. Verify against the course before renumbering future milestones.
+
+## Milestone 01: linear regression
+
+### Goal
+
+- Predict a property's price from surface area only.
+- Make feature, label, weight, bias, prediction, error, training set, and test set concrete before adding complexity.
+
+### Confirmed design and implementation details from conversation
+
+- Feature: `surface_m2`.
+- Label: `price`.
+- Dataset: synthetic CSV with 200 rows.
+- Surface generation: `np.random.randint(20, 150, 200)`.
+- Price generation: `surface_m2 * 3500 + np.random.normal(0, 30000, 200)`.
+- Reproducible data seed: `np.random.seed(42)`.
+- Split: 80% training / 20% test, corresponding to 160 / 40 rows.
+- Split reproducibility: `random_state=42`.
+- Model: `sklearn.linear_model.LinearRegression`.
+- Training call: `model.fit(X_train, y_train)`.
+- Predictions were evaluated on `X_test`.
+- Model parameters are available through `model.coef_[0]` and `model.intercept_`.
+- Metrics: `mean_absolute_error`, `mean_squared_error`, and square-root MSE for RMSE.
+- The test points and regression line were plotted; the X values must be sorted when drawing the line to avoid connecting randomly ordered test samples as a zigzag.
+- A DataFrame with the `surface_m2` column should be used for manual prediction to avoid scikit-learn's feature-name warning.
+
+### Known Milestone 01 results
+
+| Result | Exact reported value | Rounded presentation |
+|---|---:|---:|
+| Weight / coefficient | `3605.14` (conversation also used a more precise value only indirectly) | `≈ €3,605/m²` |
+| Bias / intercept | `-9306.26` | `≈ -€9,306` |
+| MAE | `24615.57418833452` | `≈ €24,616` |
+| MSE | `945544752.8349774` | `≈ 945,544,753 euros²` |
+| RMSE | `30749.711426856957` | `≈ €30,750` |
+| Prediction for 72 m² | `250264.04609195894` | `≈ €250,264` |
+
+Verify the exact coefficient and intercept by rerunning the repository notebook or script. The rounded values above were reported in the conversation.
+
+### Interpretation established with the user
+
+- The approximate model equation is `predicted_price = 3605.14 × surface_m2 - 9306.26`.
+- The weight means each additional square metre increases the predicted price by about €3,605.
+- The generator's hidden rate was €3,500/m²; the fitted €3,605/m² value is close but not exact because the finite training sample contains random noise.
+- The bias is the line's predicted price at 0 m². It defines the intercept but has no useful real-estate interpretation here.
+- MAE means the average absolute difference across evaluated test predictions is about €24,616; it is not the error of one property.
+- RMSE is higher because it penalizes larger errors more strongly. Its magnitude is consistent with the injected €30,000 noise.
+- MSE is expressed in squared euros and is less intuitive for an end user.
+- `LinearRegression.fit()` is real training, not guessing. Scikit-learn solves least squares using numerical linear algebra; this implementation does not expose the learning rate, epochs, or batch size used in MLCC's conceptual gradient-descent teaching.
+- Residuals are the vertical distances between actual points and the regression line.
+- The one-feature model omits important price factors such as location, condition, floor, rooms, property type, and energy rating.
+
+### Milestone 01 completion claimed in conversation
+
+- Linear regression model trained.
+- Train/test split used.
+- Weight and bias retrieved and interpreted.
+- Test predictions produced.
+- MAE, MSE, and RMSE calculated and interpreted.
+- Regression visualization produced.
+- Manual 72 m² prediction produced.
+- User stated the milestone commit was done.
+- Milestone Figma was updated.
+- Linear-regression Notion notes were enriched with project results.
+
+Repository items above were verified on 2026-08-30. Figma and Notion completion still require external verification.
+
+## Milestone 02: logistic regression
+
+### Verified repository implementation
+
+- `data/populate_logistic.py` deterministically generates 400 synthetic rows.
+- Model features are `surface_m2` and `listed_price`; the binary label is `good_deal`.
+- The hidden `market_price` generates the teaching label but is excluded from the saved dataset and model inputs.
+- The dataset contains 327 class `0` rows and 73 class `1` rows.
+- The 80/20 split uses `random_state=42`, producing 320 training rows and 80 test rows.
+- `LogisticRegression` produces class-1 probabilities with `predict_proba()` and final classes with `predict()`.
+- Clean notebook execution reproduced a test log loss of `0.19474756502299875`.
+- A 72 m² property listed at €220,000 produced a `39.31320156579382%` good-deal probability and class `0`.
+- One negative synthetic `listed_price` is intentionally preserved for the Numerical Data milestone.
+
+### Conceptual verification
+
+- The user distinguished the internal score `z`, sigmoid probability, decision threshold, and predicted class.
+- The user explained that probability is the model estimate and the threshold converts it into the final class.
+- The user understood that log loss becomes larger for confident incorrect predictions.
+
+### Verified Figma state
+
+- The current-product frame `19:2` in the EstateAI Figma was updated and visually verified on 2026-09-10.
+- The screen accepts surface and listed price and shows estimated value, good-deal probability, and a plain-language class result.
+- A visible warning states that the prototype uses synthetic data and results can be wrong.
+- Technical metrics, model names, weights, and infrastructure remain outside the end-user interface.
+
+### Verified Notion state
+
+- The English `Logistic regression` page was enriched and re-fetched successfully on 2026-09-10.
+- The original MLCC notes were preserved and the verified EstateAI implementation, results, theory/library distinction, limitations, Figma outcome, and next milestone were appended.
+- Arabic and French child-page translations remain an optional final learning aid and are not required to close the milestone.
+
+## Architecture and project structure
+
+### Early structure discussed for Milestone 01
+
+```text
+real-estate-ai/
+├── data/
+│   ├── properties.csv
+│   └── populate.py
+├── notebooks/
+│   └── 01-linear-regression.ipynb
+├── milestones/
+│   └── 01-linear-regression/
+│       └── README.md
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+### Target structure discussed as the project matures
+
+```text
+real-estate-ai/
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   ├── properties.csv
+│   └── populate.py
+├── notebooks/
+│   ├── 01-linear-regression.ipynb
+│   └── ...
+├── src/
+│   ├── preprocessing/
+│   ├── training/
+│   ├── evaluation/
+│   └── inference/
+├── models/
+├── api/
+│   └── main.py
+├── web/
+├── milestones/
+│   └── NN-topic/
+│       └── README.md
+├── tests/
+├── infrastructure/
+│   └── aws/
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+### Architectural rules
+
+- Notebooks are for learning and experiments.
+- Reusable preprocessing, training, evaluation, and inference code moves into `src/` only when needed.
+- Saved trained artifacts belong in `models/` when model persistence is introduced.
+- The Python backend is expected to expose model inference through FastAPI.
+- The Next.js frontend communicates with Python through JSON over HTTP; it does not execute Python directly.
+- Do not create empty Next.js or AWS infrastructure merely to resemble the target structure.
+- The expected evolution is `notebook → reusable Python → saved model → FastAPI → Next.js → justified AWS infrastructure`.
+
+## APIs and data flow
+
+### Discussed local API contract, not confirmed implemented
+
+- Development frontend: Next.js on `localhost:3000`.
+- Development backend: FastAPI on `localhost:8000`.
+- Request: `POST /predict` with JSON `{ "surface_m2": 72 }`.
+- Input schema example: Pydantic `PropertyInput` with `surface_m2: float`.
+- Response example: `{ "estimated_price": 250264.04609195894 }`.
+
+### Target data flow
+
+`Property form → Next.js → HTTP JSON request → FastAPI → preprocessing/inference code → trained model → JSON response → user-facing result`
+
+Future GenAI flow was discussed as:
+
+`Property data + model outputs + property text → embeddings/retrieval → LLM (potentially Bedrock) → natural-language explanation`
+
+No API, frontend, model persistence mechanism, vector store, or RAG pipeline was confirmed as implemented.
+
+## Dependencies, tools, and environment
+
+### Milestone 01 dependencies discussed
+
+- Python 3.11 or 3.12 was recommended, not verified.
+- Jupyter notebooks inside VS Code.
+- VS Code Python and Jupyter extensions.
+- `numpy`.
+- `pandas`.
+- `matplotlib`.
+- `scikit-learn`.
+- `jupyter`.
+- Git.
+- Project-local `.venv` and `requirements.txt`.
+- CSV as the initial data source; no database required.
+
+### Future dependencies discussed but not selected or implemented
+
+- FastAPI and Pydantic.
+- Next.js, React, and TypeScript.
+- TensorFlow/Keras or PyTorch for neural networks; no final choice was made.
+- AWS CLI and AWS SDK/configuration when cloud work begins.
+- A vector database or vector storage for RAG; no product was selected.
+- Docker appeared in an early portfolio concept but was not established as a requirement.
+
+Dependency versions were verified from the existing `.venv` and recorded in `requirements.txt`. The notebook kernel metadata reports Python 3.10.6; verify the active interpreter before changing that metadata.
+
+## Figma and UI/UX rules
+
+### Confirmed in conversation
+
+- Figma file: [Dashboard](https://www.figma.com/design/O301uymGXWDrYe3VYRM6Rk/Dashbaord?node-id=1-2&m=dev).
+- Final target node discussed: `1-2`.
+- Milestone 01 node discussed: `19-2`.
+- The final-target design is the stable North Star.
+- A current-milestone screen evolves after each milestone to reflect only capabilities actually built.
+- A Figma Auto Layout refinement failed atomically; the prior main design remained intact.
+
+### Final-user UI rule
+
+- Figma is for the final user, not the engineering team.
+- Do not show MAE, MSE, RMSE, weights, bias, MLCC progress, model names, Bedrock, or AWS unless a technical concept becomes genuinely useful to the final user.
+- Keep metrics and implementation details in notebooks, repository documentation, and engineering notes.
+- Add a UI element only when a new ML capability creates user value.
+
+### Milestone 01 UI
+
+- Minimal flow: surface input → **Estimate value** → estimated property value.
+- Reference example: `72 m² → €250,264`.
+
+### Target user-facing concepts discussed
+
+- Estimated value.
+- Listed price.
+- Potential saving or price difference.
+- Opportunity score / deal probability.
+- Similar properties.
+- AI insight.
+- Ask EstateAI.
+
+The conversation contains earlier Figma versions that displayed MAE, MLCC progress, and AWS. Those were explicitly superseded by the final-user-only UI rule.
+
+## README and Notion rules
+
+### Milestone README
+
+Create or update `milestones/NN-topic/README.md` at the end of each milestone. Include:
+
+- Goal.
+- Feature(s) and label(s).
+- What was implemented.
+- Concepts learned.
+- Real metrics and results.
+- Practical interpretation in the project domain.
+- A real example prediction or output.
+- What user-facing capability changed.
+- Limitations and next step.
+
+Do not copy illustrative future numbers into milestone documentation.
+
+### Root README
+
+- Present the project as an evolving end-to-end ML/GenAI application.
+- Clearly separate current capabilities from the target roadmap.
+- Do not claim unimplemented AWS, LLM, frontend, API, or neural-network features.
+
+### Notion
+
+- Linear Regression notes were reportedly updated at [this Notion page](https://app.notion.com/p/3ca9244020c680838ef1c9772a6fd89f).
+- Certification objective was referenced through a separate Notion page; its exact certification name was not captured in the conversation and must be verified.
+- At each milestone, preserve the original course concepts and enrich them with project examples, actual results, and the distinction between course theory and the repository's implementation.
+- Notion updates are an external action and require access to the correct page/account.
+
+## AWS and certification alignment
+
+### Decided principles
+
+- The project supports both MLCC learning and AWS AI certification preparation.
+- Start locally; do not configure AWS before it solves a real need.
+- Connect each relevant learning concept to an AWS equivalent when appropriate.
+- Do not add services for decoration or portfolio keyword density.
+
+### Discussed target service responsibilities
+
+- Amazon S3: datasets and model artifacts.
+- Amazon SageMaker: training, experimentation, or inference when production ML is reached.
+- Amazon Bedrock: LLMs, embeddings, GenAI, potentially knowledge bases, RAG, guardrails, and evaluation.
+- IAM: security and permissions.
+- CloudWatch: logs, metrics, and monitoring.
+- Other AWS services: only if the application requires them.
+
+### Unknown
+
+- Exact AWS certification name and current exam blueprint.
+- AWS account, region, IAM strategy, budgets, credentials, and service access.
+- Deployment topology, infrastructure-as-code tool, API hosting, frontend hosting, vector storage, and model-serving design.
+
+These choices must remain open until the relevant milestone and must be validated against current AWS documentation and the user's certification target.
+
+## Known bugs, limitations, and technical debt
+
+### Encountered during Milestone 01
+
+- A raw `.ipynb` file was edited like Python source; notebook files are JSON and should be created/opened through Jupyter tooling.
+- `properties.csv` initially appeared empty because the generator wrote to a different relative path. The proposed fix was `Path(__file__).parent / "properties.csv"`.
+- VS Code may show stale CSV contents until the file/explorer is refreshed.
+- Predicting with `[[100]]` after training on a named DataFrame triggers a scikit-learn feature-name warning. Use a DataFrame with the `surface_m2` column.
+- Training on the entire dataset was corrected to an 80/20 train/test split.
+- Plotting an unsorted random test split can create a zigzag regression line; sort X for line rendering.
+
+### Model limitations
+
+- Synthetic data only.
+- One input feature only.
+- No real-world data cleaning or validation.
+- No validation set or cross-validation confirmed.
+- No uncertainty interval or calibration.
+- Negative intercept has no practical meaning.
+- Metrics reflect the controlled generator, not production real-estate performance.
+- No model persistence, reusable pipeline, tests, API, frontend, cloud deployment, monitoring, fairness study, or security design confirmed.
+
+## Rejected, postponed, or superseded items
+
+- Postponed: real dataset until numerical and categorical data concepts are covered.
+- Postponed: database; CSV is sufficient initially.
+- Postponed: Next.js, FastAPI, AWS, vector database, and RAG until their engineering milestones.
+- Rejected for current stage: building empty folders or infrastructure for appearance.
+- Rejected learning style: generating the whole solution before the user attempts the challenge.
+- Superseded: showing technical model metrics and infrastructure in the end-user Figma.
+- Not established: TensorFlow/Keras versus PyTorch.
+- Not established: Docker as a mandatory technology.
+
+## Repository verification checklist
+
+- Locate the actual repository root and confirm its canonical name.
+- Inspect `git status`, recent commits, and whether the Milestone 01 commit exists.
+- Inventory files and compare the real tree with the discussed structures.
+- Verify `.gitignore` excludes `.venv`, notebook checkpoints, secrets, and generated artifacts as appropriate.
+- Verify `requirements.txt` or other dependency metadata and Python version.
+- Inspect `data/populate.py` and confirm deterministic generation and output path.
+- Confirm `data/properties.csv` has 200 rows plus header and expected columns.
+- Inspect and run `notebooks/01-linear-regression.ipynb` from a clean kernel.
+- Reproduce the weight, bias, MAE, MSE, RMSE, plot, and 72 m² prediction.
+- Verify data leakage is absent and evaluation uses only the test split.
+- Confirm `milestones/01-linear-regression/README.md` exists and contains real results.
+- Confirm root README accurately separates current and future scope.
+- Check whether `src/`, `models/`, `api/`, `web/`, `tests/`, or `infrastructure/` already exist and whether any contain real code.
+- Verify Figma and Notion state externally before claiming they are current.
