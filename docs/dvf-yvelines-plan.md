@@ -1,9 +1,62 @@
 # V1 — DVF Yvelines acquisition plan
 
-Status: source review, 2025 download, initial profiling, and conservative candidate extraction completed 2026-10-06. Candidate review and training remain pending.
+Status: 2022–2025 acquisition, initial audit, bundled extraction, and experimental price policy completed 2026-10-06. Training and production validation remain pending.
 
-## Conservative extraction v1
+## Experimental price policy and frozen chronological cohorts
 
+- Policy v1: keep all structurally accepted candidates, including all 305 diagnostic flags; no price clipping, manual target correction, or quantile-based deletion. Their actual transaction semantics remain unresolved.
+- Use a median-based baseline followed by a regressor optimized for absolute error as the initial robust experiment. This limits sensitivity to extreme magnitudes but does not correct bad labels or establish production readiness.
+- Fit preprocessing, category vocabularies, baselines, and any later learned thresholds on 2022–2023 only. Compare choices on 2024; reserve 2025 for subsequent reported evaluation with its prior quality inspection disclosed.
+- Report full-cohort MAE and median absolute error, counts, property-type breakdowns, and separate flagged/unflagged diagnostics. Never substitute the cleaner-looking subset score for full-cohort performance; flags are target-derived and cannot be inference inputs.
+- `data/split_dvf.py` writes `data/processed/dvf/2026-10-06/splits-v1/{train,validation,holdout}.csv` plus a manifest containing source/output hashes and an explicit feature allowlist.
+- Verified sizes: train 27,894 (187 flags), validation 10,323 (59 flags), holdout 12,407 (59 flags). No rows dropped; dates are ordered and transaction IDs are unique across all cohorts.
+- Inputs: built area, main-room count, commune, property type, recorded-dependency indicator. Target: recorded bundled transaction value. Exclude identifiers, dates, review flags, and any target-derived price/m² from model inputs.
+- Thirteen tests pass, including date routing, duplicate IDs, invalid inputs, extreme-price preservation, and exclusion of target-derived fields from the feature allowlist.
+- These files are ready for a bounded experimental baseline, not validated product training. Parcel-overlap sensitivity, exceptional transfers, dependency-flag inference semantics, and departmental grouping limitations remain release blockers. No model trained in this step.
+
+## Historical acquisition and price audit — 2026-10-06
+
+Run `.venv/bin/python data/audit_dvf.py` to reproduce coverage assertions, extraction, price diagnostics, and local review exports. Downloads originate from `https://files.data.gouv.fr/geo-dvf/latest/csv/{year}/departements/78.csv.gz`, retrieved 2026-10-06; `latest` is mutable, so use the hashes below to identify this snapshot.
+
+| Year | Bytes | Raw rows | Candidate sales | Price-review flags |
+|---|---:|---:|---:|---:|
+| 2022 | 1,911,306 | 71,257 | 15,995 | 96 |
+| 2023 | 1,446,899 | 53,099 | 11,899 | 91 |
+| 2024 | 1,244,790 | 46,769 | 10,323 | 59 |
+| 2025 | 1,429,907 | 54,134 | 12,407 | 59 |
+
+- 50,624 candidates total; 305 flagged for review, not deleted. Bands below €500/m² or above €15,000/m² are diagnostics, not validated market boundaries.
+- SHA-256 2022: `cc42b933e2e3900954d2448493d720f1a1d9261f8158e52814d074c49022c71c`.
+- SHA-256 2023: `ce5f9b4c6f953e9d455e19e747153872bd344f5fc3739ffb0688532d618e6c12`.
+- SHA-256 2024: `0e3c410d0f8254498f222c04c1827a3a047b25abb4a3a27fd9ab90fcddeaab6c`.
+- SHA-256 2025: `56a864345398486b78496e488f8f7000bcc976687ddb5072f0ab2129a0bd1731` (unchanged).
+- All four schemas match (40 columns), only department 78 is present, all rows belong to their named year, and all 12 months are represented. Candidate mutation IDs are unique within and disjoint across annual files.
+- Annual review files: `data/processed/dvf/2026-10-06/{year}/bundled-v2/78_price_review.csv`; candidates: `78_audit_candidates.csv`. Full aggregate report/provenance: `data/processed/dvf/2026-10-06/audit_2022_2025.json`. All excluded from Git.
+- Very low recorded prices (as low as €0.15) and a 2022 house-associated total of €467,200,000 survive structural filters. These could represent exceptional rights/transfers, data errors, or transactions with components outside the departmental extract; their cause is not established. A departmental group alone cannot prove the transaction is complete nationwide.
+- Median candidate prices, apartments/houses: 2022 €230,700/€405,070; 2023 €220,500/€379,900; 2024 €214,000/€363,000; 2025 €220,000/€365,000. These reflect the selected sample, not a controlled market price index.
+- Shared candidate parcels across year pairs range from 2,018 to 2,403. Parcels can contain several apartments; shared parcels are not proof of duplicate dwellings. Review parcel-group sensitivity before claiming generalization to unseen properties.
+- Proposed splits contain 27,894 training candidates (2022–2023), 10,323 validation candidates (2024), and 12,407 future-year candidates (2025), before further policies. Since 2025 labels have been inspected for quality, describe it transparently as an inspected holdout, not a pristine untouched test set; do not tune exclusions to its scores.
+- Next: define a documented robust-training/outlier-review policy using training years only; report full-cohort and any separately justified scoped evaluation. No final price exclusions or model training in this step.
+
+## Current extraction v2 — approved bundled-sale target
+
+- User approved estimating the dwelling together with its recorded dependencies on 2026-10-06; this supersedes the pending scope decision below.
+- Run `.venv/bin/python data/prepare_dvf.py`; current default writes to `data/processed/dvf/2026-10-06/2025/bundled-v2/`, preserving v1 outputs.
+- Exactly one residential row per complete mutation; all other rows must be Dépendance. Multiple residential rows (even identical), unknown/commercial components, multiple parcels or dispositions, inconsistent dates/locations/prices, or missing component values are excluded.
+- Require one common positive price, an ordinary Vente in 78, valid commune/date, and positive finite residential area/room count. Multiple lots alone no longer imply several dwellings.
+- Select the residential row and its transaction price once; never sum price across component rows. Add `has_dependency` from the presence of dependency rows; false does not prove physical absence, and the flag does not distinguish parking from cellar or measure their number/value.
+- Reproduced: 12,407 candidates, 7,851 apartments and 4,556 houses; 8,151 have recorded dependencies.
+- Additive row dispositions: 22,068 not-one-dwelling; 4,827 unsupported-component; 797 inconsistent-transaction; 418 non-ordinary-sale; 3 invalid-room-count; 13,614 dependency component rows folded into transactions rather than retained as separate examples; 12,407 retained residential rows. Total: 54,134.
+- Nine tests cover source preservation, unchanged total price, ambiguous groups, missing fields, dependency-specific missing area, duplicate dwellings, multiple lots, and positive extreme prices. Source checksum remains unchanged.
+- Still review-only: exceptional transfers/prices, partial ownership, land effects, selection bias, historical data, and inference semantics need work before model training. No claim of representativeness or price accuracy.
+
+## Historical conservative extraction v1
+
+- Follow-up diagnostics: candidates cover 220 communes; 125 communes have fewer than 10 candidates. Coverage is too uneven to claim reliable commune-level estimates.
+- Diagnostic flags only (not exclusion rules): 17 candidates below €500/m² and 14 above €15,000/m². These arbitrary review bands do not establish errors and must not become test-set-tuned cleaning thresholds.
+- Candidate price/area ratio ranges: apartments €2.33–€17,345/m²; houses €108.70–€89,411.76/m². Land value, partial rights, and exceptional transactions require investigation; no cause is proven by these ratios.
+- Potential extension identified in raw groups: 7,039 apartment and 1,115 house rows in multirow ordinary sales with exactly one residential row, only residential/dependency types, one parcel, one distinct non-null price, and one nature. These 8,154 groups are not yet accepted or cleaned; null prices on individual component rows and disposition consistency still need checks.
+- Scope decision pending: including these groups means estimating a dwelling-plus-dependencies transaction, not a dwelling-only price. Never sum repeated transaction values. Confirm this target meaning before changing extraction, then model/describe dependency information consistently at inference.
 - Run `.venv/bin/python data/prepare_dvf.py`; six unit tests pass with `.venv/bin/python -m unittest discover -s tests -v`.
 - Outputs: ignored `data/processed/dvf/2026-10-06/2025/78_candidates.csv` and `78_quality.json`; raw snapshot unchanged.
 - Group all raw rows before filtering; reject every multirow mutation, including identical rows and dependencies. Do not sum repeated transaction prices.

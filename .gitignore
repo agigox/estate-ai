@@ -5,3 +5,11 @@ __pycache__/
 .DS_Store
 data/raw/
 data/processed/
+models/dvf-demo-v1/
+web/node_modules/
+web/.next/
+web/tsconfig.tsbuildinfo
+web/playwright-report/
+web/test-results/
+.env
+.env.*

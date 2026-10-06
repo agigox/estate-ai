@@ -1,0 +1,417 @@
+{
+  "data_version": "dvf-2026-10-06-train-2022-2023",
+  "communes": [
+    {
+      "code": "78003",
+      "name": "Ablis"
+    },
+    {
+      "code": "78005",
+      "name": "Achères"
+    },
+    {
+      "code": "78015",
+      "name": "Andrésy"
+    },
+    {
+      "code": "78029",
+      "name": "Aubergenville"
+    },
+    {
+      "code": "78030",
+      "name": "Auffargis"
+    },
+    {
+      "code": "78043",
+      "name": "Bailly"
+    },
+    {
+      "code": "78062",
+      "name": "Beynes"
+    },
+    {
+      "code": "78073",
+      "name": "Bois-d'Arcy"
+    },
+    {
+      "code": "78087",
+      "name": "Bonnelles"
+    },
+    {
+      "code": "78089",
+      "name": "Bonnières-sur-Seine"
+    },
+    {
+      "code": "78090",
+      "name": "Bouafle"
+    },
+    {
+      "code": "78092",
+      "name": "Bougival"
+    },
+    {
+      "code": "78107",
+      "name": "Bréval"
+    },
+    {
+      "code": "78117",
+      "name": "Buc"
+    },
+    {
+      "code": "78118",
+      "name": "Buchelay"
+    },
+    {
+      "code": "78123",
+      "name": "Carrières-sous-Poissy"
+    },
+    {
+      "code": "78124",
+      "name": "Carrières-sur-Seine"
+    },
+    {
+      "code": "78133",
+      "name": "Chambourcy"
+    },
+    {
+      "code": "78138",
+      "name": "Chanteloup-les-Vignes"
+    },
+    {
+      "code": "78146",
+      "name": "Chatou"
+    },
+    {
+      "code": "78160",
+      "name": "Chevreuse"
+    },
+    {
+      "code": "78168",
+      "name": "Coignières"
+    },
+    {
+      "code": "78172",
+      "name": "Conflans-Sainte-Honorine"
+    },
+    {
+      "code": "78189",
+      "name": "Crespières"
+    },
+    {
+      "code": "78190",
+      "name": "Croissy-sur-Seine"
+    },
+    {
+      "code": "78206",
+      "name": "Ecquevilly"
+    },
+    {
+      "code": "78233",
+      "name": "Feucherolles"
+    },
+    {
+      "code": "78238",
+      "name": "Flins-sur-Seine"
+    },
+    {
+      "code": "78242",
+      "name": "Fontenay-le-Fleury"
+    },
+    {
+      "code": "78255",
+      "name": "Freneuse"
+    },
+    {
+      "code": "78267",
+      "name": "Gargenville"
+    },
+    {
+      "code": "78291",
+      "name": "Guerville"
+    },
+    {
+      "code": "78297",
+      "name": "Guyancourt"
+    },
+    {
+      "code": "78299",
+      "name": "Hardricourt"
+    },
+    {
+      "code": "78310",
+      "name": "Houdan"
+    },
+    {
+      "code": "78311",
+      "name": "Houilles"
+    },
+    {
+      "code": "78314",
+      "name": "Issou"
+    },
+    {
+      "code": "78321",
+      "name": "Jouars-Pontchartrain"
+    },
+    {
+      "code": "78322",
+      "name": "Jouy-en-Josas"
+    },
+    {
+      "code": "78327",
+      "name": "Juziers"
+    },
+    {
+      "code": "78224",
+      "name": "L'Étang-la-Ville"
+    },
+    {
+      "code": "78126",
+      "name": "La Celle-Saint-Cloud"
+    },
+    {
+      "code": "78513",
+      "name": "La Queue-les-Yvelines"
+    },
+    {
+      "code": "78158",
+      "name": "Le Chesnay-Rocquencourt"
+    },
+    {
+      "code": "78397",
+      "name": "Le Mesnil-Saint-Denis"
+    },
+    {
+      "code": "78396",
+      "name": "Le Mesnil-le-Roi"
+    },
+    {
+      "code": "78481",
+      "name": "Le Pecq"
+    },
+    {
+      "code": "78486",
+      "name": "Le Perray-en-Yvelines"
+    },
+    {
+      "code": "78502",
+      "name": "Le Port-Marly"
+    },
+    {
+      "code": "78650",
+      "name": "Le Vésinet"
+    },
+    {
+      "code": "78165",
+      "name": "Les Clayes-sous-Bois"
+    },
+    {
+      "code": "78220",
+      "name": "Les Essarts-le-Roi"
+    },
+    {
+      "code": "78440",
+      "name": "Les Mureaux"
+    },
+    {
+      "code": "78335",
+      "name": "Limay"
+    },
+    {
+      "code": "78350",
+      "name": "Louveciennes"
+    },
+    {
+      "code": "78354",
+      "name": "Magnanville"
+    },
+    {
+      "code": "78356",
+      "name": "Magny-les-Hameaux"
+    },
+    {
+      "code": "78358",
+      "name": "Maisons-Laffitte"
+    },
+    {
+      "code": "78361",
+      "name": "Mantes-la-Jolie"
+    },
+    {
+      "code": "78362",
+      "name": "Mantes-la-Ville"
+    },
+    {
+      "code": "78367",
+      "name": "Mareil-Marly"
+    },
+    {
+      "code": "78368",
+      "name": "Mareil-sur-Mauldre"
+    },
+    {
+      "code": "78372",
+      "name": "Marly-le-Roi"
+    },
+    {
+      "code": "78380",
+      "name": "Maule"
+    },
+    {
+      "code": "78382",
+      "name": "Maurecourt"
+    },
+    {
+      "code": "78383",
+      "name": "Maurepas"
+    },
+    {
+      "code": "78401",
+      "name": "Meulan-en-Yvelines"
+    },
+    {
+      "code": "78418",
+      "name": "Montesson"
+    },
+    {
+      "code": "78420",
+      "name": "Montfort-l'Amaury"
+    },
+    {
+      "code": "78423",
+      "name": "Montigny-le-Bretonneux"
+    },
+    {
+      "code": "78431",
+      "name": "Morainvilliers"
+    },
+    {
+      "code": "78402",
+      "name": "Mézières-sur-Seine"
+    },
+    {
+      "code": "78442",
+      "name": "Neauphle-le-Château"
+    },
+    {
+      "code": "78455",
+      "name": "Noisy-le-Roi"
+    },
+    {
+      "code": "78465",
+      "name": "Orgerus"
+    },
+    {
+      "code": "78466",
+      "name": "Orgeval"
+    },
+    {
+      "code": "78490",
+      "name": "Plaisir"
+    },
+    {
+      "code": "78498",
+      "name": "Poissy"
+    },
+    {
+      "code": "78501",
+      "name": "Porcheville"
+    },
+    {
+      "code": "78517",
+      "name": "Rambouillet"
+    },
+    {
+      "code": "78531",
+      "name": "Rosny-sur-Seine"
+    },
+    {
+      "code": "78537",
+      "name": "Saint-Arnoult-en-Yvelines"
+    },
+    {
+      "code": "78545",
+      "name": "Saint-Cyr-l'École"
+    },
+    {
+      "code": "78550",
+      "name": "Saint-Germain-de-la-Grange"
+    },
+    {
+      "code": "78551",
+      "name": "Saint-Germain-en-Laye"
+    },
+    {
+      "code": "78571",
+      "name": "Saint-Nom-la-Bretèche"
+    },
+    {
+      "code": "78575",
+      "name": "Saint-Rémy-lès-Chevreuse"
+    },
+    {
+      "code": "78586",
+      "name": "Sartrouville"
+    },
+    {
+      "code": "78591",
+      "name": "Septeuil"
+    },
+    {
+      "code": "78621",
+      "name": "Trappes"
+    },
+    {
+      "code": "78624",
+      "name": "Triel-sur-Seine"
+    },
+    {
+      "code": "78638",
+      "name": "Vaux-sur-Seine"
+    },
+    {
+      "code": "78642",
+      "name": "Verneuil-sur-Seine"
+    },
+    {
+      "code": "78643",
+      "name": "Vernouillet"
+    },
+    {
+      "code": "78646",
+      "name": "Versailles"
+    },
+    {
+      "code": "78672",
+      "name": "Villennes-sur-Seine"
+    },
+    {
+      "code": "78674",
+      "name": "Villepreux"
+    },
+    {
+      "code": "78683",
+      "name": "Villiers-Saint-Frédéric"
+    },
+    {
+      "code": "78686",
+      "name": "Viroflay"
+    },
+    {
+      "code": "78688",
+      "name": "Voisins-le-Bretonneux"
+    },
+    {
+      "code": "78640",
+      "name": "Vélizy-Villacoublay"
+    },
+    {
+      "code": "78208",
+      "name": "Élancourt"
+    },
+    {
+      "code": "78217",
+      "name": "Épône"
+    }
+  ]
+}

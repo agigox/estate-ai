@@ -5,13 +5,25 @@
 - [x] Agree priority: real data → API → frontend → deployment, for apartments and houses in Yvelines.
 - [x] Review DVF source, licence, schema, and departmental download availability; see `docs/dvf-yvelines-plan.md`.
 - [x] Download and profile a versioned 2025 department-78 snapshot; record provenance/checksum and exclude raw/processed data from Git.
-- [ ] Acquire earlier years after verifying source links and coverage; preserve synthetic datasets.
+- [x] Acquire 2022–2024; verify schema, department/year coverage, all months, hashes, and disjoint candidate transaction IDs; preserve synthetic datasets.
 - [ ] Audit transaction groups, coverage, missing fields, and exclusions before finalizing cleaning rules.
 - [x] Implement/test conservative single-row, single-or-no-lot extraction; reproduce 4,062 review candidates and additive exclusion counts.
-- [ ] Review exceptional prices and selection bias (only 648 apartments retained); do not treat candidates as a finalized training set.
-- [ ] Train and evaluate sale-price baselines with chronological validation/test and no transaction leakage.
-- [ ] Package preprocessing/model, add tests, then expose a documented FastAPI prediction endpoint.
-- [ ] Build the Next.js estimation flow against the verified API; update current-product Figma when inputs/results are established.
+- [ ] Resolve exceptional-price semantics and remaining selection bias in v2; do not treat candidates as production-validated data.
+- [x] Audit v2 prices across 2022–2025; export 305 diagnostic flags without deleting them, and record parcel overlaps.
+- [x] Define experimental robust policy: retain flags, no price clipping, training-only fitting; build chronological cohorts with manifests and 13 passing tests.
+- [ ] Investigate exceptional totals and departmental-extract limitations before production evaluation claims.
+- [x] Confirm dwelling-plus-dependencies total; implement v2 consistency checks and nine tests; reproduce 12,407 candidates without summing repeated prices.
+- [x] Fit three median sale-price baselines on 2022–2023 and evaluate 2024 only; verify cohort hashes, transaction separation, all-row metrics, and 18 tests.
+- [x] Compare fixed feature-based absolute-error regression on full 2024; MAE €69,806.68, inspect seen/unseen parcel slices and flagged records; 20 tests pass.
+- [x] Evaluate unchanged configuration/training on all 12,407 selected 2025 sales: MAE €67,988.79, median error €40,010.11; 21 tests pass.
+- [ ] Define supported demo/serving scope, input semantics, warning/refusal behavior, and acceptance criteria before API/deployment; 2025 cannot remain an independent test if used for tuning.
+- [x] Draft input/refusal/acceptance contract and inspect training-only support counts; see `docs/api-prototype-contract.md`.
+- [x] User approved dual labeled scenarios; implement strict request/response schemas, training-only support refusals, and explicit experimental notices.
+- [x] Package verified local model/preprocessing, add API tests, and expose documented FastAPI `/predict`; 29 tests plus real-artifact in-process HTTP smoke test pass.
+- [x] Update and visually verify current-product Figma for the DVF API, mobile layout, and loading/error/not-covered states; preserve North Star.
+- [x] Build the Next.js estimation flow against the API and Figma: empty initial values/unchecked acknowledgements, public commune catalog, area help, required fields, loading/refusal/retry and stale-result clearing.
+- [x] Verify real-model browser inference, mobile layout, keyboard behavior, and failure states: 7 web unit tests, 5 browser tests, typecheck/build, 31 root Python tests.
+- [ ] User review of the local frontend before deployment planning.
 - [ ] Agree hosting, cost, security, and teardown before deploying; verify an end-to-end prediction.
 - Milestone 05: in progress, paused; saved notebook contains only the toy DataFrame, later outputs are conversation-only.
 - Milestones 06–12: deferred (Generalization, Neural Networks, Embeddings, LLMs, Production ML, AutoML, Fairness).

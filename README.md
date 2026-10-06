@@ -4,6 +4,12 @@ An incremental AI-learning project that turns each Google Machine Learning Crash
 
 ## Current status
 
+A [local experimental FastAPI prototype](docs/api-prototype-contract.md) serves two labeled DVF dependency scenarios with strict input/support checks. The [Next.js frontend](web/README.md) now calls it through a same-origin proxy and has been tested with the real artifact on desktop and mobile. The model artifact is built locally and excluded from Git. Public deployment remains pending.
+
+Product V1 now targets sale-price estimation in Yvelines (78); the MLCC learning track is paused. DVF 2022–2025 candidate data and chronological cohorts are prepared. [First real-data median baselines](docs/dvf-baseline.md) are evaluated on 2024; the best reference has MAE approximately €107,039, not production-ready accuracy. The local API and frontend remain experimental.
+
+The [first feature-based regression experiment](docs/dvf-regression.md) reduces full-2024 validation MAE to approximately €69,807. Frozen evaluation on all 12,407 selected 2025 sales gives MAE approximately €67,989; serving readiness remains pending and unresolved transaction-quality limitations prevent production accuracy claims.
+
 Milestones 01–04 are implemented as independent learning notebooks:
 
 - [01 — Linear Regression](milestones/01-linear-regression/README.md): estimate price from surface.
@@ -42,13 +48,13 @@ notebooks/      Learning experiments
 milestones/     Results and lessons from each milestone
 src/            Reusable ML code when needed
 models/         Saved model artifacts when introduced
-api/            Future Python API
-web/            Future Next.js application
+api/            Local experimental FastAPI service
+web/            Local Next.js simulation frontend and browser tests
 tests/          Tests for extracted code
 infrastructure/ Future AWS infrastructure
 ```
 
-The implemented capabilities run in notebooks; API, frontend, and deployment remain future work.
+Learning experiments remain in notebooks; the local prediction API and frontend are implemented. See [frontend setup](web/README.md) to run the complete flow. Deployment remains future work.
 
 ## Learning workflow
 
