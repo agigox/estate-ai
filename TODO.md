@@ -1,5 +1,15 @@
 # TODO
 
+## Current checkpoint — Guided RAG demo before deployment
+
+- [x] Create four French fictional property PDFs, two pages each, in `output/pdf/`; verify text extraction and visually review all eight pages.
+- [ ] Guide the user through extracting one PDF with filename/page metadata before advancing.
+- [ ] Implement passage retrieval and grounded generated answers with filename/page citations and explicit missing-information responses.
+- [ ] Add a simple Next.js document assistant without changing the existing simulator.
+- [ ] Evaluate 20 questions: 15 answerable and 5 missing-information cases.
+- [ ] Provide setup instructions and a two-minute demo recording once the demo works.
+- Learn step by step; do not generate the complete RAG solution in advance. Provider/cost decisions remain open; no deployment or commit.
+
 ## Current checkpoint — Product V1, Yvelines (78)
 
 - [x] Agree priority: real data → API → frontend → deployment, for apartments and houses in Yvelines.
