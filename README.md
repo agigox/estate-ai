@@ -4,6 +4,8 @@ An incremental AI-learning project that turns each Google Machine Learning Crash
 
 ## Current status
 
+The [local document assistant API](docs/rag-api-contract.md) and [Next.js `/documents` interface](web/README.md) answer questions about four fictional property PDFs using selected-document keyword retrieval and local Ollama. The Figma-based interface returns filename/page evidence and handles missing information and backend errors. The [RAG engineering milestone](milestones/06-rag-document-assistant/README.md) documents setup and the final live evaluation: 20/20 strict passes on the tuned development questions, not general accuracy. An [85-second captioned demo on YouTube](https://youtu.be/GeeIf2HMI60) is public ([MP4](output/demo/estateai-rag-demo.mp4)); the final understanding check remains pending.
+
 A [local experimental FastAPI prototype](docs/api-prototype-contract.md) serves two labeled DVF dependency scenarios with strict input/support checks. The [Next.js frontend](web/README.md) now calls it through a same-origin proxy and has been tested with the real artifact on desktop and mobile. The model artifact is built locally and excluded from Git. Public deployment remains pending.
 
 Product V1 now targets sale-price estimation in Yvelines (78); the MLCC learning track is paused. DVF 2022–2025 candidate data and chronological cohorts are prepared. [First real-data median baselines](docs/dvf-baseline.md) are evaluated on 2024; the best reference has MAE approximately €107,039, not production-ready accuracy. The local API and frontend remain experimental.

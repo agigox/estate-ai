@@ -10,6 +10,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from src.inference import load_bundle, simulate
+# Import the document assistant functions and supported filenames.
+from src.rag import PROPERTY_NAMES, load_documents, create_chunks, ask_documents
 
 
 class PredictionRequest(BaseModel):
@@ -79,8 +81,81 @@ def create_app(bundle_dir=None):
             raise HTTPException(503, detail={"code": "prediction_unavailable"}) from None
         except Exception:
             raise HTTPException(503, detail={"code": "prediction_unavailable"}) from None
+    # Answer a question using the explicitly selected property document.
+    @app.post("/documents/ask", response_model=DocumentQuestionResponse)
+    def ask_document(request: DocumentQuestionRequest):
+        # Reject unknown filenames before reading documents or calling Ollama.
+        if request.filename not in PROPERTY_NAMES:
+            raise HTTPException(
+                status_code=422,
+                detail={"code": "unknown_document"},
+            )
+
+        try:
+            # Load the PDFs and split their pages into passages.
+            chunks = create_chunks(load_documents())
+
+            # Refuse to answer if the selected document has no usable text.
+            if not any(
+                chunk["filename"] == request.filename for chunk in chunks
+            ):
+                raise HTTPException(
+                    status_code=503,
+                    detail={"code": "document_unavailable"},
+                )
+
+            # Generate the answer and return the retrieved passages.
+            result = ask_documents(
+                request.question,
+                request.filename,
+                chunks,
+            )
+            # Validate inside the error boundary so malformed results return 503.
+            return DocumentQuestionResponse.model_validate(result)
+
+        # Preserve the explicit HTTP error raised above.
+        except HTTPException:
+            raise
+
+        # Hide internal errors when PDFs or Ollama are unavailable.
+        except Exception:
+            raise HTTPException(
+                status_code=503,
+                detail={"code": "document_assistant_unavailable"},
+            ) from None
 
     return app
 
+# Define the data accepted by the document assistant.
+class DocumentQuestionRequest(BaseModel):
+    # Reject extra fields and incorrect value types.
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    # Require a question containing at least one non-whitespace character.
+    question: str = Field(min_length=1, max_length=1000, pattern=r"\S")
+
+    # Accept a filename; the retrieval function validates the catalog.
+    filename: str = Field(min_length=1, max_length=200)
+
+
+# Describe one passage supplied to the language model.
+class RetrievedPassage(BaseModel):
+    # Identify the source PDF.
+    filename: str
+
+    # Use page numbers starting from 1.
+    page: int = Field(ge=1)
+
+    # Include the original passage text.
+    text: str
+
+
+# Define the response returned by the document assistant.
+class DocumentQuestionResponse(BaseModel):
+    # Include the generated answer or missing-information message.
+    answer: str
+
+    # Include the retrieved evidence, not automatically verified citations.
+    retrieved_passages: list[RetrievedPassage] = Field(max_length=3)
 
 app = create_app()

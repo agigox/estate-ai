@@ -2,13 +2,30 @@
 
 ## Current checkpoint — Guided RAG demo before deployment
 
+- [x] Publish the 85-second demo publicly on YouTube: https://youtu.be/GeeIf2HMI60.
+
+- [x] Add product homepage and `/simulateur`; correct current Figma and Next.js navigation to reuse the North Star sidebar, with active pages, logo-to-home and a tested mobile modal menu. Preserve North Star.
+- [x] Verify selected-document keyword notebook end to end on 2026-11-25; preserve user fix for stale index, add source-isolation/empty-evidence checks; 34 root tests pass.
+- [x] Freeze actual answers/review in `docs/rag-evaluation-2026-11-25.json`: 14/15 facts, 5/5 abstentions, 17/20 strict including citations; Q3/Q6 citation failures, Q15 false abstention remain.
+- [x] Document setup, known limits and next-stage handoff in `docs/rag-notebook-checkpoint.md`; save executed notebook outputs.
+- [ ] Finish the understanding check for retrieval/context and keyword limitations; the user explained filename/page provenance and missing-information abstention.
 - [x] Create four French fictional property PDFs, two pages each, in `output/pdf/`; verify text extraction and visually review all eight pages.
-- [ ] Guide the user through extracting one PDF with filename/page metadata before advancing.
-- [ ] Implement passage retrieval and grounded generated answers with filename/page citations and explicit missing-information responses.
-- [ ] Add a simple Next.js document assistant without changing the existing simulator.
-- [ ] Evaluate 20 questions: 15 answerable and 5 missing-information cases.
-- [ ] Provide setup instructions and a two-minute demo recording once the demo works.
-- Learn step by step; do not generate the complete RAG solution in advance. Provider/cost decisions remain open; no deployment or commit.
+- [x] Guide the user through extracting four PDFs with filename/page metadata.
+- [x] Implement notebook retrieval and local Ollama answers with citation/abstention instructions; initial user-shared development evaluation: 19/20, not a general accuracy claim.
+- [x] Review notebook execution order; introduce 50-word chunks with 10-word overlap, validate prefixed token lengths before encoding, and detect stale embeddings.
+- [x] Execute/review all 20 questions after overlap: 17/20, worse than user-shared 19/20 baseline; no improvement claimed.
+- [x] Diagnose Q2/Q3/Q12 and verify their facts with explicit-file keyword retrieval; retain historical semantic-search diagnostics separately.
+- [x] Prepare reusable RAG API with input/error contracts, source isolation tests and setup documentation in `docs/rag-api-contract.md`.
+- [x] Add and visually verify editable document-assistant Figma screens/states (`73:169`): initial, cited answer, loading, missing information, retry and invalid question; North Star unchanged.
+- [x] Rerun 20 questions through the live API: 14/15 facts, 5/5 missing-information abstentions, 18/20 strict; saved in `docs/rag-api-evaluation-2026-11-26.json`.
+- [x] Resolve Q10 citation and Q15 availability retrieval; normalize availability forms, expand model source IDs from evidence metadata and reject invented references. Live reevaluation: 20/20 strict on the reused development set; 48 root tests pass. See `docs/rag-api-evaluation-2026-11-26-fixed.json`.
+- [x] Add `/documents` with the current Figma logo, selected-document API proxy, evidence, loading/abstention/retry states and mobile layout; preserve simulator logic. Verify real local answer and simulator browser regressions.
+- [x] Evaluate 20 questions: 15 answerable and 5 missing-information cases; strict score and remaining limitations recorded, not hidden.
+- [x] Document setup, concepts, actual results and limitations in `milestones/06-rag-document-assistant/README.md`; update root README.
+- [x] Create and verify English Notion RAG notes under AI & Machine Learning: `4249244020c6812881ebfb30a49d5f78`; preserve existing course notes.
+- [x] Record and verify the demo: `output/demo/estateai-rag-demo.mp4`, 85 seconds (shorter duration approved), English captions, no audio, real API answers.
+- [ ] Verify understanding before closing; optional AR/FR translations after English notes are final.
+- Learn step by step; local generation uses Ollama `qwen2.5:7b`, embeddings use multilingual MiniLM. No deployment or commit.
 
 ## Current checkpoint — Product V1, Yvelines (78)
 

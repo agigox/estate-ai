@@ -26,6 +26,8 @@ To run the built version, replace `npm run dev` with `npm run build` then `npm r
 
 ## Behavior and configuration
 
+- Routes: `/` presents the product, `/simulateur` contains the existing price simulator, `/documents` contains the document assistant. The shared 240px sidebar reuses the North Star dark palette and full logo, links Accueil and both tools, marks the active page with `aria-current`, and returns home through the logo. At 900px and below, a Menu button opens a modal navigation drawer with Escape/close dismissal, focus restoration and background scroll locking. Saved properties and Settings remain unimplemented and are not shown.
+- [Homepage Figma](https://www.figma.com/design/O301uymGXWDrYe3VYRM6Rk/Dashboard?node-id=78-329): desktop `78:330`, mobile `78:403`; North Star sidebar applied to the existing simulator and assistant designs. Reusable sidebar `82:482`, mobile closed header `82:667`, open menu `82:679`, and assistant mobile `83:410`. North Star unchanged.
 - Browser → Next.js `/api/predict` → FastAPI `/predict`; no Python or artifact in the browser.
 - `API_BASE_URL` defaults to `http://127.0.0.1:8000`; `APP_ORIGIN` defaults to `http://127.0.0.1:3001`. Both are server-only environment variables. Set `APP_ORIGIN` to the exact browser origin when changing host/port; do not trust forwarded client headers.
 - Empty commune/surface/rooms and unchecked confirmations on first load; no example price is prefilled. Select a real compatible surface before confirming; Carrez/habitable values are not converted automatically.
@@ -60,3 +62,19 @@ npm run test:e2e
 - Desktop/mobile screenshots reviewed against Figma; no horizontal overflow at 390px or 320px. Additional surface help, 44px controls, and complete API notices are deliberate usability differences.
 - Browser tests require Google Chrome installed. They refuse to reuse another process on port 3001. Screenshots/traces are ignored under `test-results/`.
 - Root Python suite: 31 passing tests. No model retraining or backend logic changes in this frontend step.
+
+## Document assistant
+
+`/documents` implements the [Figma assistant](https://www.figma.com/design/O301uymGXWDrYe3VYRM6Rk/Dashboard?node-id=73-169), including the updated SVG logo. Select one of four fictional PDFs, ask a question, and read the answer with filename/page evidence. Initial, loading, abstention, validation and retry states are supported. Inputs are preserved on failure; editing either input clears the old result. No upload or persistent conversation is implemented.
+
+The browser calls same-origin `POST /api/documents/ask`, which forwards to FastAPI `/documents/ask` using server-only `API_BASE_URL`. The proxy validates both the payload and returned evidence, refuses evidence from another document, uses a 130-second timeout for local generation, and does not expose backend diagnostics. The browser waits at most 140 seconds. See [API setup](../docs/rag-api-contract.md) for PDFs and Ollama.
+
+For this workspace, port 3001 is occupied by another application. Run without interrupting it:
+
+```bash
+APP_ORIGIN=http://127.0.0.1:3003 ./node_modules/.bin/next dev --hostname 127.0.0.1 --port 3003
+```
+
+Open `http://127.0.0.1:3003/documents`. Start FastAPI on 8000 and Ollama on 11434 separately. `/health` checks the DVF artifact only.
+
+Verification: `npm test` (13 tests), `npm run typecheck`, `npm run build`. With the app already running on 3003 and the real backend/model available, run `npx playwright test --config playwright.documents.config.ts` for 11 assistant, simulator and navigation browser checks. These include active states, logo/CTA destinations, keyboard navigation, menu dismissal/focus restoration, resize-to-desktop dismissal and mobile layouts at 320px and 390px. Desktop/mobile homepage screenshots were reviewed. The original default Playwright config still targets 3001; do not use it while that port belongs to another application.

@@ -1,5 +1,7 @@
 # Yvelines experimental API — local prototype
 
+The same service also exposes the [document assistant API](rag-api-contract.md). `/health` below checks only the DVF artifact, not document/Ollama readiness. The existing `/predict` contract is unchanged.
+
 Status: dual scenarios approved by the user and implemented locally on 2026-10-06. A [local Next.js frontend](../web/README.md) now proxies `/api/predict` to this service and has passed real-model browser tests. No public deployment.
 
 ## Run and verification

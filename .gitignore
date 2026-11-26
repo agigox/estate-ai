@@ -13,3 +13,9 @@ web/playwright-report/
 web/test-results/
 .env
 .env.*
+
+# Local browser and recording intermediates
+.playwright-cli/
+output/demo/*-raw.webm
+output/demo/*-log.txt
+output/demo/review-contact-sheet.png

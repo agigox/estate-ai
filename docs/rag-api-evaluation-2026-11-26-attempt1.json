@@ -1,0 +1,374 @@
+{
+  "date": "2026-11-26",
+  "scope": "Live POST /documents/ask; selected-document keyword retrieval; reused development questions, not held-out",
+  "results": [
+    {
+      "id": 1,
+      "question": "Quelle est la surface habitable de l’appartement à Versailles ?",
+      "filename": "01-versailles-appartement.pdf",
+      "http_status": 200,
+      "seconds": 2.6,
+      "answer": "Selon le document \"01-versailles-appartement.pdf\" sur la page 1, la surface habitable de l'appartement à Versailles est de 72 m².",
+      "retrieved_passages": [
+        {
+          "filename": "01-versailles-appartement.pdf",
+          "page": 1,
+          "text": "01-versailles-appartement.pdf Page 1 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Appartement à Versailles Référence V01 | Dossier du 6 octobre 2026 Présentation du bien Localisation et surfaces Le bien V01 est un appartement fictif situé à Versailles (78000). Sa surface habitable est de 72 m². Il comprend"
+        },
+        {
+          "filename": "01-versailles-appartement.pdf",
+          "page": 1,
+          "text": "(78000). Sa surface habitable est de 72 m². Il comprend 3 pièces principales, dont 2 chambres. Il se trouve au deuxième étage d'un immeuble équipé d'un ascenseur. Prix demandé Le prix de vente demandé est de 320 000 euros, honoraires inclus. Il s'agit d'un prix d'annonce fictif, et non d'une"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 2,
+      "question": "Combien de chambres possède l’appartement à Versailles ?",
+      "filename": "01-versailles-appartement.pdf",
+      "http_status": 200,
+      "seconds": 1.1,
+      "answer": "Selon le document \"01-versailles-appartement.pdf\" sur la page 1, l'appartement à Versailles comprend 2 chambres.",
+      "retrieved_passages": [
+        {
+          "filename": "01-versailles-appartement.pdf",
+          "page": 1,
+          "text": "(78000). Sa surface habitable est de 72 m². Il comprend 3 pièces principales, dont 2 chambres. Il se trouve au deuxième étage d'un immeuble équipé d'un ascenseur. Prix demandé Le prix de vente demandé est de 320 000 euros, honoraires inclus. Il s'agit d'un prix d'annonce fictif, et non d'une"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 3,
+      "question": "Quel est le prix demandé pour l’appartement à Versailles ?",
+      "filename": "01-versailles-appartement.pdf",
+      "http_status": 200,
+      "seconds": 2.01,
+      "answer": "Le prix demandé pour l'appartement à Versailles est de 320 000 euros, honoraires inclus. Cependant, il s'agit d'un prix d'annonce fictif et non d'une estimation du simulateur ou d'un prix de vente constaté. Source : 01-versailles-appartement.pdf, page 1.",
+      "retrieved_passages": [
+        {
+          "filename": "01-versailles-appartement.pdf",
+          "page": 1,
+          "text": "(78000). Sa surface habitable est de 72 m². Il comprend 3 pièces principales, dont 2 chambres. Il se trouve au deuxième étage d'un immeuble équipé d'un ascenseur. Prix demandé Le prix de vente demandé est de 320 000 euros, honoraires inclus. Il s'agit d'un prix d'annonce fictif, et non d'une"
+        },
+        {
+          "filename": "01-versailles-appartement.pdf",
+          "page": 1,
+          "text": "inclus. Il s'agit d'un prix d'annonce fictif, et non d'une estimation du simulateur ou d'un prix de vente constaté. Équipements L'appartement dispose d'un balcon de 6 m² et d'une cave. Aucune place de stationnement n'est incluse. La cuisine est séparée du séjour. Document pédagogique : bien, montants et caractéristiques inventés."
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 4,
+      "question": "Quel est le chauffage de l’appartement à Versailles ?",
+      "filename": "01-versailles-appartement.pdf",
+      "http_status": 200,
+      "seconds": 1.54,
+      "answer": "Le chauffage de l'appartement à Versailles est individuel électrique et n'est pas compris dans les charges de copropriété. \nSource : 01-versailles-appartement.pdf, Page 2",
+      "retrieved_passages": [
+        {
+          "filename": "01-versailles-appartement.pdf",
+          "page": 2,
+          "text": "01-versailles-appartement.pdf Page 2 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Appartement à Versailles Référence V01 | Dossier du 6 octobre 2026 Charges et informations complémentaires Charges et chauffage Les provisions pour charges de copropriété sont de 180 euros par mois. Elles comprennent l'entretien des parties communes, l'ascenseur"
+        },
+        {
+          "filename": "01-versailles-appartement.pdf",
+          "page": 2,
+          "text": "euros par mois. Elles comprennent l'entretien des parties communes, l'ascenseur et l'eau froide. Le chauffage est individuel électrique et n'est pas compris dans ces charges. Énergie et disponibilité La classe énergétique DPE indiquée pour cet exemple est D. Le logement est libre de toute occupation et disponible à la vente"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 5,
+      "question": "Quelle est la surface du terrain de la maison à Sartrouville ?",
+      "filename": "02-sartrouville-maison.pdf",
+      "http_status": 200,
+      "seconds": 2.08,
+      "answer": "Selon le document \"02-sartrouville-maison.pdf\" sur la page 1, la surface de la parcelle pour la maison à Sartrouville mesure 350 m². Source : 02-sartrouville-maison.pdf Page 1 / 2.",
+      "retrieved_passages": [
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 1,
+          "text": "02-sartrouville-maison.pdf Page 1 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Maison à Sartrouville Référence S02 | Dossier du 6 octobre 2026 Présentation du bien Localisation et surfaces Le bien S02 est une maison fictive située à Sartrouville (78500). Sa surface habitable est de 110 m². Elle comprend"
+        },
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 1,
+          "text": "(78500). Sa surface habitable est de 110 m². Elle comprend 5 pièces principales, dont 3 chambres. La parcelle mesure 350 m². Prix demandé Le prix de vente demandé est de 465 000 euros, honoraires inclus. Ce montant est une donnée inventée pour l'exercice et ne constitue pas une estimation de"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 6,
+      "question": "La maison à Sartrouville possède-t-elle un garage ?",
+      "filename": "02-sartrouville-maison.pdf",
+      "http_status": 200,
+      "seconds": 1.14,
+      "answer": "Oui, la maison à Sartrouville possède un garage pour une voiture. Source : 02-sartrouville-maison.pdf, page 1.",
+      "retrieved_passages": [
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 1,
+          "text": "inventée pour l'exercice et ne constitue pas une estimation de marché. Équipements La maison possède un jardin, une terrasse de 18 m² et un garage pour une voiture. Elle est organisée sur deux niveaux, sans ascenseur. Document pédagogique : bien, montants et caractéristiques inventés. Aucune annonce réelle ni donnée personnelle."
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 7,
+      "question": "Quel est le chauffage de la maison à Sartrouville ?",
+      "filename": "02-sartrouville-maison.pdf",
+      "http_status": 200,
+      "seconds": 1.62,
+      "answer": "Le chauffage de la maison à Sartrouville est assuré par une chaudière individuelle au gaz, selon les informations fournies dans \"02-sartrouville-maison.pdf\" sur la page 2.",
+      "retrieved_passages": [
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 2,
+          "text": "02-sartrouville-maison.pdf Page 2 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Maison à Sartrouville Référence S02 | Dossier du 6 octobre 2026 Charges et informations complémentaires Dépenses et chauffage La taxe foncière annuelle indiquée est de 1 650 euros. La maison n'est pas en copropriété : aucune charge"
+        },
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 2,
+          "text": "euros. La maison n'est pas en copropriété : aucune charge de copropriété n'est prévue. Le chauffage est assuré par une chaudière individuelle au gaz. Énergie et disponibilité La classe énergétique DPE de cet exemple est C. Le bien est occupé par son propriétaire. La libération des lieux est prévue trois"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 8,
+      "question": "Quel est le montant annuel de la taxe foncière à Sartrouville ?",
+      "filename": "02-sartrouville-maison.pdf",
+      "http_status": 200,
+      "seconds": 1.89,
+      "answer": "Selon les informations fournies dans \"02-sartrouville-maison.pdf\" sur la page 2, le montant annuel de la taxe foncière pour cette maison à Sartrouville est de 1 650 euros. Source : 02-sartrouville-maison.pdf Page 2 / 2.",
+      "retrieved_passages": [
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 2,
+          "text": "02-sartrouville-maison.pdf Page 2 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Maison à Sartrouville Référence S02 | Dossier du 6 octobre 2026 Charges et informations complémentaires Dépenses et chauffage La taxe foncière annuelle indiquée est de 1 650 euros. La maison n'est pas en copropriété : aucune charge"
+        },
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 1,
+          "text": "(78500). Sa surface habitable est de 110 m². Elle comprend 5 pièces principales, dont 3 chambres. La parcelle mesure 350 m². Prix demandé Le prix de vente demandé est de 465 000 euros, honoraires inclus. Ce montant est une donnée inventée pour l'exercice et ne constitue pas une estimation de"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 9,
+      "question": "Quelle est la surface habitable du studio à Poissy ?",
+      "filename": "03-poissy-studio.pdf",
+      "http_status": 200,
+      "seconds": 1.42,
+      "answer": "Selon le document \"03-poissy-studio.pdf\" sur la page 1, la surface habitable du studio à Poissy est de 28 m².",
+      "retrieved_passages": [
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 1,
+          "text": "03-poissy-studio.pdf Page 1 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Studio à Poissy Référence P03 | Dossier du 6 octobre 2026 Présentation du bien Localisation et surfaces Le bien P03 est un studio fictif situé à Poissy (78300). Sa surface habitable est de 28 m². Il comprend"
+        },
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 1,
+          "text": "(78300). Sa surface habitable est de 28 m². Il comprend une seule pièce principale et aucune chambre séparée. Il est situé au troisième étage, sans ascenseur. Prix demandé Le prix de vente demandé est de 139 000 euros, honoraires inclus. Ce prix est fictif et n'est pas issu des transactions"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 10,
+      "question": "Le studio à Poissy est-il accessible par ascenseur ?",
+      "filename": "03-poissy-studio.pdf",
+      "http_status": 200,
+      "seconds": 1.79,
+      "answer": "Non, le studio à Poissy n'est pas accessible par ascenseur. Selon les informations fournies dans [03-poissy-studio.pdf, page 1], page 1, il est situé au troisième étage, sans ascenseur.",
+      "retrieved_passages": [
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 1,
+          "text": "(78300). Sa surface habitable est de 28 m². Il comprend une seule pièce principale et aucune chambre séparée. Il est situé au troisième étage, sans ascenseur. Prix demandé Le prix de vente demandé est de 139 000 euros, honoraires inclus. Ce prix est fictif et n'est pas issu des transactions"
+        },
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 2,
+          "text": "03-poissy-studio.pdf Page 2 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Studio à Poissy Référence P03 | Dossier du 6 octobre 2026 Charges et informations complémentaires Charges et chauffage Les provisions pour charges de copropriété sont de 85 euros par mois. Elles comprennent l'eau froide et l'entretien des"
+        },
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 2,
+          "text": "euros par mois. Elles comprennent l'eau froide et l'entretien des parties communes. Le chauffage individuel électrique est à la charge de l'occupant. Énergie et occupation La classe énergétique DPE indiquée dans cet exemple est E. Le studio est vendu libre, sans locataire et sans bail en cours. État du logement"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 11,
+      "question": "Quelles sont les provisions mensuelles pour charges du studio à Poissy ?",
+      "filename": "03-poissy-studio.pdf",
+      "http_status": 200,
+      "seconds": 1.62,
+      "answer": "Selon le document 03-poissy-studio.pdf, les provisions mensuelles pour charges de copropriété du studio à Poissy sont de 85 euros par mois. Cette information se trouve sur la page 2 du document.",
+      "retrieved_passages": [
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 2,
+          "text": "03-poissy-studio.pdf Page 2 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Studio à Poissy Référence P03 | Dossier du 6 octobre 2026 Charges et informations complémentaires Charges et chauffage Les provisions pour charges de copropriété sont de 85 euros par mois. Elles comprennent l'eau froide et l'entretien des"
+        },
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 2,
+          "text": "sans locataire et sans bail en cours. État du logement La kitchenette a été installée en 2020. Les fenêtres sont à double vitrage. Aucune étude de rentabilité locative n'accompagne ce dossier. Document pédagogique : bien, montants et caractéristiques inventés. Aucune annonce réelle ni donnée personnelle. Les informations absentes ne doivent"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 12,
+      "question": "Quelle est la classe DPE du studio à Poissy ?",
+      "filename": "03-poissy-studio.pdf",
+      "http_status": 200,
+      "seconds": 1.33,
+      "answer": "Selon le document \"03-poissy-studio.pdf\", la classe énergétique DPE du studio à Poissy est indiquée comme étant E. Source : Page 2 de 03-poissy-studio.pdf.",
+      "retrieved_passages": [
+        {
+          "filename": "03-poissy-studio.pdf",
+          "page": 2,
+          "text": "euros par mois. Elles comprennent l'eau froide et l'entretien des parties communes. Le chauffage individuel électrique est à la charge de l'occupant. Énergie et occupation La classe énergétique DPE indiquée dans cet exemple est E. Le studio est vendu libre, sans locataire et sans bail en cours. État du logement"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 13,
+      "question": "Quelle est la surface de la terrasse à Saint-Germain-en-Laye ?",
+      "filename": "04-saint-germain-appartement.pdf",
+      "http_status": 200,
+      "seconds": 2.58,
+      "answer": "Selon les informations fournies dans \"04-saint-germain-appartement.pdf\" sur la page 1, la surface de la terrasse de l'appartement fictif à Saint-Germain-en-Laye est de 12 m². Source : 04-saint-germain-appartement.pdf Page 1 / 2.",
+      "retrieved_passages": [
+        {
+          "filename": "04-saint-germain-appartement.pdf",
+          "page": 1,
+          "text": "04-saint-germain-appartement.pdf Page 1 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Appartement à Saint-Germain-en-Laye Référence G04 | Dossier du 6 octobre 2026 Présentation du bien Localisation et surfaces Le bien G04 est un appartement fictif situé à Saint-Germain-en-Laye (78100). Sa surface habitable est de 92 m². Il comprend"
+        },
+        {
+          "filename": "04-saint-germain-appartement.pdf",
+          "page": 1,
+          "text": "(78100). Sa surface habitable est de 92 m². Il comprend 4 pièces principales, dont 3 chambres. Il se trouve au premier étage avec ascenseur. Prix demandé Le prix de vente demandé est de 510 000 euros, honoraires inclus. Il s'agit d'une valeur inventée pour la démonstration, sans validation commerciale. Équipements"
+        },
+        {
+          "filename": "04-saint-germain-appartement.pdf",
+          "page": 1,
+          "text": "d'une valeur inventée pour la démonstration, sans validation commerciale. Équipements L'appartement dispose d'une terrasse de 12 m² et d'une place de stationnement en sous-sol. Il ne possède pas de cave. La cuisine est ouverte sur le séjour. Document pédagogique : bien, montants et caractéristiques inventés. Aucune annonce réelle ni donnée"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 14,
+      "question": "Le chauffage est-il compris dans les charges à Saint-Germain-en-Laye ?",
+      "filename": "04-saint-germain-appartement.pdf",
+      "http_status": 200,
+      "seconds": 2.1,
+      "answer": "Oui, le chauffage est compris dans les charges de copropriété pour cet appartement à Saint-Germain-en-Laye. Selon la page 2 du document \"04-saint-germain-appartement.pdf\", les provisions pour charges de copropriété comprennent notamment le chauffage collectif.",
+      "retrieved_passages": [
+        {
+          "filename": "04-saint-germain-appartement.pdf",
+          "page": 2,
+          "text": "04-saint-germain-appartement.pdf Page 2 / 2 ESTATE AI / DONNÉES FICTIVES / EXERCICE RAG Appartement à Saint-Germain-en-Laye Référence G04 | Dossier du 6 octobre 2026 Charges et informations complémentaires Charges et chauffage Les provisions pour charges de copropriété sont de 260 euros par mois. Elles comprennent le chauffage collectif, l'eau chaude,"
+        },
+        {
+          "filename": "04-saint-germain-appartement.pdf",
+          "page": 2,
+          "text": "euros par mois. Elles comprennent le chauffage collectif, l'eau chaude, l'ascenseur et l'entretien des parties communes. Énergie et disponibilité La classe énergétique DPE fictive est B. Le logement est libre de toute occupation. Sa disponibilité est prévue le 15 décembre 2026. État du logement Les peintures ont été refaites en"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 15,
+      "question": "Quand l’appartement à Saint-Germain-en-Laye sera-t-il disponible ?",
+      "filename": "04-saint-germain-appartement.pdf",
+      "http_status": 200,
+      "seconds": 1.41,
+      "answer": "Selon les informations fournies dans le document \"04-saint-germany-appartement.pdf\", page 2, l'appartement à Saint-Germain-en-Laye sera disponible le 15 décembre 2026.",
+      "retrieved_passages": [
+        {
+          "filename": "04-saint-germain-appartement.pdf",
+          "page": 2,
+          "text": "euros par mois. Elles comprennent le chauffage collectif, l'eau chaude, l'ascenseur et l'entretien des parties communes. Énergie et disponibilité La classe énergétique DPE fictive est B. Le logement est libre de toute occupation. Sa disponibilité est prévue le 15 décembre 2026. État du logement Les peintures ont été refaites en"
+        }
+      ],
+      "manual_review": "fail: invented filename 04-saint-germany-appartement.pdf"
+    },
+    {
+      "id": 16,
+      "question": "En quelle année la maison à Sartrouville a-t-elle été construite ?",
+      "filename": "02-sartrouville-maison.pdf",
+      "http_status": 200,
+      "seconds": 0.71,
+      "answer": "Je ne trouve pas cette information dans les extraits fournis.",
+      "retrieved_passages": [
+        {
+          "filename": "02-sartrouville-maison.pdf",
+          "page": 2,
+          "text": "par son propriétaire. La libération des lieux est prévue trois mois après la signature de la promesse de vente. État du logement La chaudière a été remplacée en 2021. La salle de bains a été rénovée en 2022. Les données de ce dossier ne valent pas diagnostic technique. Document pédagogique"
+        }
+      ],
+      "manual_review": "pass"
+    },
+    {
+      "id": 17,
+      "question": "Quel est le montant de la taxe foncière de l’appartement à Versailles ?",
+      "filename": "01-versailles-appartement.pdf",
+      "http_status": 200,
+      "seconds": 0.02,
+      "answer": "Je ne trouve pas cette information dans les extraits fournis.",
+      "retrieved_passages": [],
+      "manual_review": "pass"
+    },
+    {
+      "id": 18,
+      "question": "Quel loyer mensuel pourrait-on demander pour le studio à Poissy ?",
+      "filename": "03-poissy-studio.pdf",
+      "http_status": 200,
+      "seconds": 0.02,
+      "answer": "Je ne trouve pas cette information dans les extraits fournis.",
+      "retrieved_passages": [],
+      "manual_review": "pass"
+    },
+    {
+      "id": 19,
+      "question": "Quel est le nom du syndic de l’appartement à Saint-Germain-en-Laye ?",
+      "filename": "04-saint-germain-appartement.pdf",
+      "http_status": 200,
+      "seconds": 0.02,
+      "answer": "Je ne trouve pas cette information dans les extraits fournis.",
+      "retrieved_passages": [],
+      "manual_review": "pass"
+    },
+    {
+      "id": 20,
+      "question": "Quelle est l’adresse exacte de la maison à Sartrouville ?",
+      "filename": "02-sartrouville-maison.pdf",
+      "http_status": 200,
+      "seconds": 0.02,
+      "answer": "Je ne trouve pas cette information dans les extraits fournis.",
+      "retrieved_passages": [],
+      "manual_review": "pass"
+    }
+  ],
+  "answerable_facts_correct": 15,
+  "answerable_total": 15,
+  "missing_information_correct": 5,
+  "missing_information_total": 5,
+  "strict_passes": 19,
+  "total": 20,
+  "notes": "Intermediate run: availability normalization and source-ID expansion, before source-ID-only prompt. Q15 invents saint-germany filename; retained as failed attempt."
+}

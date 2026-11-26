@@ -1,27 +1,44 @@
-import catalog from "../data/communes.json";
-import Estimator from "./estimator";
+import type { Metadata } from "next";
+import Link from "next/link";
+import SiteHeader from "./site-header";
+import styles from "./home.module.css";
+
+export const metadata: Metadata = {
+  title: "EstateAI — Comprendre un bien immobilier",
+  description: "Explorez une simulation de prix dans les Yvelines ou interrogez un dossier immobilier avec ses sources.",
+};
 
 export default function Home() {
   return <>
-    <a className="skip-link" href="#main">Aller au simulateur</a>
-    <header className="site-header">
-      <span className="brand">EstateAI</span><span className="region">Yvelines (78)</span>
-    </header>
-    <main id="main">
-      <div className="introduction">
-        <p className="eyebrow">Simulation expérimentale</p>
-        <h1>Simuler le prix d’un bien</h1>
-        <p className="muted">Appartements et maisons dans les Yvelines, à partir de ventes immobilières DVF.</p>
+    <a className="skip-link" href="#home-main">Aller au contenu</a>
+    <SiteHeader current="home" />
+    <main id="home-main" className={styles.main}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <p className="eyebrow">EstateAI · Immobilier</p>
+        <h1 id="home-title">Un bien à comprendre.<br />Deux outils pour avancer.</h1>
+        <p className={styles.lead}>Explorez une simulation de prix ou trouvez une information dans un dossier immobilier. Choisissez l’outil adapté à votre question.</p>
+      </section>
+      <div className={styles.cards}>
+        <section className={styles.card} aria-labelledby="simulator-title">
+          <p className="eyebrow">Yvelines · Ventes passées</p>
+          <h2 id="simulator-title">Simulateur immobilier</h2>
+          <p>Explorez deux scénarios de prix pour un appartement ou une maison dans les Yvelines, à partir de ventes immobilières DVF.</p>
+          <p className="muted small">Une indication expérimentale, pas une expertise immobilière.</p>
+          <Link className={`primary-button ${styles.action}`} href="/simulateur">Ouvrir le simulateur</Link>
+        </section>
+        <section className={styles.card} aria-labelledby="documents-title">
+          <p className="eyebrow">Documents · Dossiers fictifs</p>
+          <h2 id="documents-title">Assistant documentaire</h2>
+          <p>Posez vos questions sur un dossier immobilier et consultez les passages utilisés, avec le nom du fichier et la page.</p>
+          <p className="muted small">Quatre dossiers fictifs pour découvrir le service.</p>
+          <Link className={`primary-button ${styles.action}`} href="/documents">Interroger un document</Link>
+        </section>
       </div>
-      <Estimator communes={catalog.communes} />
-      <aside className="warning" aria-labelledby="warning-title">
-        <h2 id="warning-title">Une indication, pas une expertise</h2>
-        <p>Simulation fondée sur des ventes passées. Le résultat peut être erroné et ne garantit pas le prix de vente actuel.</p>
+      <aside className={styles.scope} aria-labelledby="sources-title">
+        <h2 id="sources-title">Des résultats à lire avec leurs sources</h2>
+        <p className="muted">Le simulateur s’appuie sur des ventes passées. L’assistant utilise uniquement le document choisi et signale les informations non trouvées.</p>
       </aside>
-      <footer>
-        <p>Source : <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees">DGFiP / DVF</a> · ventes 2022–2023</p>
-        <p>Données récupérées le 06/10/2026 · Licence Ouverte 2.0</p>
-      </footer>
+      <footer>Prototype expérimental · Les résultats doivent être vérifiés avant toute décision.</footer>
     </main>
   </>;
 }

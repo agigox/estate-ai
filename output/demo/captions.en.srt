@@ -1,0 +1,42 @@
+1
+00:00:00,000 --> 00:00:07,000
+EstateAI: ask questions about property PDFs.
+Read answers with traceable sources.
+
+2
+00:00:07,000 --> 00:00:12,000
+Four fictional property PDFs.
+Choose the document you want to question.
+
+3
+00:00:12,000 --> 00:00:22,000
+How many bedrooms does the apartment in Versailles have?
+
+4
+00:00:22,000 --> 00:00:34,000
+The assistant retrieves evidence and generates an answer.
+Two bedrooms, with a PDF filename and page number.
+
+5
+00:00:34,000 --> 00:00:42,000
+Check the original passage below the answer.
+Verify the claim yourself.
+
+6
+00:00:42,000 --> 00:00:55,000
+In what year was the house in Sartrouville built?
+
+7
+00:00:55,000 --> 00:01:08,000
+The retrieved passages do not provide the construction year.
+The assistant declines to guess.
+
+8
+00:01:08,000 --> 00:01:15,000
+A citation is not a guarantee.
+Compare the answer with its supporting passage.
+
+9
+00:01:15,000 --> 00:01:25,000
+Four fictional PDFs. Source citations. Missing-information responses.
+Experimental local prototype; no production-accuracy claim.

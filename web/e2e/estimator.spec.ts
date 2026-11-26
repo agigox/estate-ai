@@ -11,7 +11,7 @@ async function fillProperty(page: Page) {
 test("initial state, keyboard access, required fields and explicit confirmations", async ({ page }) => {
   let requests = 0;
   page.on("request", (r) => { if (r.url().endsWith("/api/predict")) requests++; });
-  await page.goto("/");
+  await page.goto("/simulateur");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Aller au simulateur" })).toBeFocused();
   await expect(page.getByRole("checkbox").nth(0)).not.toBeChecked();
@@ -35,7 +35,7 @@ test("real API prediction on desktop and mobile, no stale result after edits", a
   const reference = await backend.json();
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/simulateur");
   await fillProperty(page);
   await page.getByRole("button", { name: "Lancer les simulations" }).click();
   const result = page.getByRole("region", { name: "Deux scénarios, un même bien" });
@@ -65,7 +65,7 @@ test("pending state prevents duplicate requests; outage allows retry with preser
     await wait;
     await route.fulfill({ status: 503, json: { detail: { code: "service_unavailable" } } });
   });
-  await page.goto("/");
+  await page.goto("/simulateur");
   await fillProperty(page);
   await page.getByRole("button", { name: "Lancer les simulations" }).click();
   await expect(page.getByRole("button", { name: "Calcul en cours…" })).toBeDisabled();
@@ -79,7 +79,7 @@ test("pending state prevents duplicate requests; outage allows retry with preser
 });
 
 test("real unsupported area is explained without displaying an estimate", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/simulateur");
   await fillProperty(page);
   await page.getByLabel("Surface bâtie (m²)", { exact: true }).fill("999999");
   await page.getByRole("button", { name: "Lancer les simulations" }).click();
@@ -91,7 +91,7 @@ test("real unsupported area is explained without displaying an estimate", async 
 
 test("invalid response cannot produce a fabricated price", async ({ page }) => {
   await page.route("**/api/predict", (route) => route.fulfill({ json: { scenarios: [{ price: 999 }] } }));
-  await page.goto("/");
+  await page.goto("/simulateur");
   await fillProperty(page);
   await page.getByRole("button", { name: "Lancer les simulations" }).click();
   await expect(page.getByRole("alert", { name: "Service momentanément indisponible" })).toBeVisible();
