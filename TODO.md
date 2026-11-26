@@ -1,6 +1,6 @@
 # TODO
 
-## Current checkpoint — Guided RAG demo before deployment
+## Completed checkpoint — Guided RAG demo before deployment
 
 - [x] Publish the 85-second demo publicly on YouTube: https://youtu.be/GeeIf2HMI60.
 - [x] Push the RAG code/docs/demo to public GitHub and save its URL in the YouTube description.
@@ -10,7 +10,7 @@
 - [x] Verify selected-document keyword notebook end to end on 2026-11-25; preserve user fix for stale index, add source-isolation/empty-evidence checks; 34 root tests pass.
 - [x] Freeze actual answers/review in `docs/rag-evaluation-2026-11-25.json`: 14/15 facts, 5/5 abstentions, 17/20 strict including citations; Q3/Q6 citation failures, Q15 false abstention remain.
 - [x] Document setup, known limits and next-stage handoff in `docs/rag-notebook-checkpoint.md`; save executed notebook outputs.
-- [ ] Finish the understanding check for retrieval/context and keyword limitations; the user explained filename/page provenance and missing-information abstention.
+- [x] Complete the understanding check. The learner explained why retrieving price passages can hide the bedroom count, even when the right PDF is selected.
 - [x] Create four French fictional property PDFs, two pages each, in `output/pdf/`; verify text extraction and visually review all eight pages.
 - [x] Guide the user through extracting four PDFs with filename/page metadata.
 - [x] Implement notebook retrieval and local Ollama answers with citation/abstention instructions; initial user-shared development evaluation: 19/20, not a general accuracy claim.
@@ -26,8 +26,8 @@
 - [x] Document setup, concepts, actual results and limitations in `milestones/06-rag-document-assistant/README.md`; update root README.
 - [x] Create and verify English Notion RAG notes under AI & Machine Learning: `4249244020c6812881ebfb30a49d5f78`; preserve existing course notes.
 - [x] Record and verify the demo: `output/demo/estateai-rag-demo.mp4`, 85 seconds (shorter duration approved), English captions, no audio, real API answers.
-- [ ] Verify understanding before closing; optional AR/FR translations after English notes are final.
-- Learn step by step; local generation uses Ollama `qwen2.5:7b`, embeddings use multilingual MiniLM. No deployment or commit.
+- [x] Close the RAG milestone. Arabic and French translations remain optional.
+- The local API uses keyword retrieval and Ollama `qwen2.5:7b`. The notebook also explores multilingual MiniLM embeddings.
 
 ## Current checkpoint — Product V1, Yvelines (78)
 

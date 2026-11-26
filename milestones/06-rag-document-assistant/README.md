@@ -1,6 +1,6 @@
 # RAG Document Assistant — Engineering Milestone
 
-Verified on 2026-11-26. Implementation, evaluation and setup are documented; the final understanding check remains pending; an [85-second demo is public on YouTube](https://youtu.be/GeeIf2HMI60). The `06` matches the notebook, not completion of the paused MLCC generalization module.
+Verified on 2026-11-26. The RAG engineering milestone is closed. Implementation, evaluation and setup are documented. Watch the [85-second demo on YouTube](https://youtu.be/GeeIf2HMI60). The `06` matches the notebook, not completion of the paused MLCC generalization module.
 
 [English Notion notes](https://app.notion.com/p/4249244020c6812881ebfb30a49d5f78) mirror the verified implementation and preserve the existing course notes.
 
@@ -96,8 +96,8 @@ See the [API contract](../../docs/rag-api-contract.md) for curl examples, errors
 - PDFs are parsed per request. Prompt instructions and metadata validation do not guarantee semantic grounding or prompt-injection resistance.
 - AWS is a later deployment/learning decision; no Bedrock, S3, IAM or certification coverage is claimed here.
 
-## Remaining closure steps
+## Milestone closure
 
-- Confirm the learner can explain retrieval, context, citations and abstention using this application.
+- The learner explained the Versailles example. Ollama sees the selected passages. A passage about price cannot support a bedroom count, even if that detail appears elsewhere in the PDF.
 - Demo complete: [85-second MP4](../../output/demo/estateai-rag-demo.mp4), silent with English captions; supported answer, filename/page evidence and missing-information case. The user approved a shorter recording. [Recording details](../../output/demo/README.md).
-- Optional Arabic/French translations after English notes are finalized; no commit without a request.
+- Next, review the local interface and plan the AWS deployment and budget. Arabic and French translations of the notes are optional.

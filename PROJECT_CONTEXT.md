@@ -2,6 +2,8 @@
 
 ## Latest checkpoint — 2026-11-26
 
+- Closed the RAG engineering milestone after the learner explained that Ollama sees only the passages selected by retrieval. A price passage does not supply the Versailles bedroom count even if the correct PDF contains it. Updated the English Notion milestone. Next, review the local interface and plan AWS hosting and cost.
+
 - Pushed implementation commit `6117ea5` to public `agigox/estate-ai`, branch `master`; remote SHA verified. Added the repository URL as the first line of the YouTube description and verified Studio reported all changes saved. YouTube requires one-time channel verification before external links become clickable; the URL is present as text. No deployment.
 
 - Published the 85-second RAG demo publicly on the Amine Tabou YouTube channel: https://youtu.be/GeeIf2HMI60 (Studio confirmed Public/Published). User authorized committing and pushing the current implementation to the existing public https://github.com/agigox/estate-ai repository and adding its URL to the video description. Pre-push checks: 48 Python tests, 13 frontend tests, 11 browser checks (including real APIs), typecheck and production build pass. No application deployment.
