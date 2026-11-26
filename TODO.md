@@ -3,6 +3,8 @@
 ## Current checkpoint — Guided RAG demo before deployment
 
 - [x] Publish the 85-second demo publicly on YouTube: https://youtu.be/GeeIf2HMI60.
+- [x] Push the RAG code/docs/demo to public GitHub and save its URL in the YouTube description.
+- [ ] Complete YouTube one-time channel verification if clickable external links are needed; the GitHub URL is already displayed.
 
 - [x] Add product homepage and `/simulateur`; correct current Figma and Next.js navigation to reuse the North Star sidebar, with active pages, logo-to-home and a tested mobile modal menu. Preserve North Star.
 - [x] Verify selected-document keyword notebook end to end on 2026-11-25; preserve user fix for stale index, add source-isolation/empty-evidence checks; 34 root tests pass.

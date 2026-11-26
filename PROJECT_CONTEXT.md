@@ -2,6 +2,8 @@
 
 ## Latest checkpoint — 2026-11-26
 
+- Pushed implementation commit `6117ea5` to public `agigox/estate-ai`, branch `master`; remote SHA verified. Added the repository URL as the first line of the YouTube description and verified Studio reported all changes saved. YouTube requires one-time channel verification before external links become clickable; the URL is present as text. No deployment.
+
 - Published the 85-second RAG demo publicly on the Amine Tabou YouTube channel: https://youtu.be/GeeIf2HMI60 (Studio confirmed Public/Published). User authorized committing and pushing the current implementation to the existing public https://github.com/agigox/estate-ai repository and adding its URL to the video description. Pre-push checks: 48 Python tests, 13 frontend tests, 11 browser checks (including real APIs), typecheck and production build pass. No application deployment.
 
 - Recorded the real UI/Next.js/FastAPI/Ollama flow with English captions and no audio. User approved shortening the originally planned two-minute demo: final `output/demo/estateai-rag-demo.mp4` is 85.000 seconds, H.264, 1440×1000, 3,377,754 bytes; full decode and five representative frames verified. Versailles bedrooms/citation and Sartrouville construction-year abstention are actual API responses; only pauses were trimmed. Script, raw capture, subtitles and evidence log are in `output/demo/`. User explained provenance and abstention; retrieval/context understanding has been explained but not independently checked. No public upload, deployment or commit.
