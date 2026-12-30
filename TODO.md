@@ -1,12 +1,16 @@
 # TODO
 
+## RAG regression follow-up
+
+- [x] Verify the learner's `superficie` → `surface` fix against all eight previous cases. [8/8 passed](docs/rag-reserve-results-superficie.json), including the R8 citation for 92 m² on page 1.
+
 ## Current priorities — portfolio evidence, 2026-11-30
 
 - [x] Verify both local paths with 48 Python, 13 web and 12 browser tests, typecheck and build.
 - [x] Reproduce frozen DVF evaluation and preserve aggregate results in Git-ready documentation.
 - [x] Evaluate eight new RAG formulations without tuning; retain seven passes and the synonym retrieval failure.
 - [x] Prepare French Malt sheet, interview outline, two-minute demo, five real screenshots and startup commands.
-- [ ] Before changing retrieval, reserve new questions/documents distinct from the consumed cases; target paraphrases and irrelevant retrieved passages.
+- [ ] Reserve fresh questions and documents before further retrieval changes to measure performance on unseen paraphrases and irrelevant passages.
 - [ ] Evaluate authorized difficult/scanned/corrupt documents before claiming broader documentary coverage; OCR/upload remain unimplemented.
 - [ ] Verify external video/repository access before sharing links; agree a budget and publication scope before any public pilot.
 - Current evidence and remaining unknowns: `docs/local-evaluation.md`. Older postponed/open-decision lists below describe earlier checkpoints and are superseded where this verified section or code establishes implementation.

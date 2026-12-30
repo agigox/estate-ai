@@ -1,5 +1,10 @@
 # Project Context
 
+## RAG regression after the surface synonym fix
+
+- The learner added `superficie` → `surface` in `search_words`. The [live FastAPI rerun](docs/rag-reserve-results-superficie.json) passed 8/8 on the same questions, PDFs and Ollama model as the [original 7/8 evaluation](docs/rag-reserve-results-2026-11-30.json). R8 now retrieves 92 m² in the first passage and cites the Saint-Germain PDF on page 1.
+- Reviewed seven cited answers and one correct abstention. R6 had no matching passages, so the API returned the missing-information message directly. All 17 RAG unit and API tests passed.
+
 ## Portfolio evidence checkpoint — 2026-11-30
 
 - Repository-verified: both independent paths work locally; 48 Python tests, 13 web tests, typecheck, build and 12 browser tests passed. Existing uncommitted edits preserved.

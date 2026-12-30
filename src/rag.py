@@ -101,7 +101,7 @@ def create_chunks(documents):
 def search_words(text):
     # Normalize availability forms on both sides without changing source text.
     aliases = {"disponible": "disponibilité", "disponibles": "disponibilité",
-               "disponibilités": "disponibilité"}
+               "disponibilités": "disponibilité", "superficie": "surface"}
     return {aliases.get(word, word) for word in re.findall(r"\w+", text.lower())}
 
 
