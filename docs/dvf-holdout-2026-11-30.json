@@ -1,0 +1,202 @@
+{
+  "sklearn_version": "1.7.2",
+  "cohort_sha256": {
+    "train": "bcbe8154647c340b3b1137935f09ee999a63be3ce73f1cef3f0c815390259d5d",
+    "holdout": "9e1704718c41df2196e6437b43e585c6a9af03639f356c1d73564d65238da635"
+  },
+  "features": [
+    "surface_reelle_bati",
+    "nombre_pieces_principales",
+    "code_commune",
+    "type_local",
+    "has_dependency"
+  ],
+  "parameters": {
+    "categorical_features": null,
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.1,
+    "loss": "absolute_error",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 100,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "quantile": null,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "train": {
+    "n": 27894,
+    "mae_eur": 83144.27773590597,
+    "median_absolute_error_eur": 36854.71511159756,
+    "p90_absolute_error_eur": 154042.46702955413
+  },
+  "holdout": {
+    "n": 12407,
+    "mae_eur": 67988.78698963868,
+    "median_absolute_error_eur": 40010.114198557334,
+    "p90_absolute_error_eur": 155679.96837951004
+  },
+  "baseline": {
+    "n": 12407,
+    "mae_eur": 104309.44917264447,
+    "median_absolute_error_eur": 65000.0,
+    "p90_absolute_error_eur": 238677.0
+  },
+  "groups": {
+    "parcel_seen_in_train": {
+      "model": {
+        "n": 7092,
+        "mae_eur": 53365.807367283815,
+        "median_absolute_error_eur": 33167.57170587752,
+        "p90_absolute_error_eur": 117748.61898772254
+      },
+      "baseline": {
+        "n": 7092,
+        "mae_eur": 85738.124036238,
+        "median_absolute_error_eur": 54248.5,
+        "p90_absolute_error_eur": 197684.2
+      }
+    },
+    "parcel_unseen_in_train": {
+      "model": {
+        "n": 5315,
+        "mae_eur": 87500.7665722804,
+        "median_absolute_error_eur": 52780.73794799339,
+        "p90_absolute_error_eur": 202549.34019498952
+      },
+      "baseline": {
+        "n": 5315,
+        "mae_eur": 129089.85140545625,
+        "median_absolute_error_eur": 83677.0,
+        "p90_absolute_error_eur": 291677.0
+      }
+    },
+    "Maison": {
+      "model": {
+        "n": 4556,
+        "mae_eur": 95847.29589646884,
+        "median_absolute_error_eur": 59130.657707701364,
+        "p90_absolute_error_eur": 220147.16205325513
+      },
+      "baseline": {
+        "n": 4556,
+        "mae_eur": 130097.47866878842,
+        "median_absolute_error_eur": 83026.5,
+        "p90_absolute_error_eur": 298953.0
+      }
+    },
+    "Appartement": {
+      "model": {
+        "n": 7851,
+        "mae_eur": 51822.26468935614,
+        "median_absolute_error_eur": 32591.14228219638,
+        "p90_absolute_error_eur": 114817.12808026996
+      },
+      "baseline": {
+        "n": 7851,
+        "mae_eur": 89344.44313717997,
+        "median_absolute_error_eur": 57000.0,
+        "p90_absolute_error_eur": 203677.0
+      }
+    },
+    "price_review_flag_False": {
+      "model": {
+        "n": 12348,
+        "mae_eur": 66462.83774042803,
+        "median_absolute_error_eur": 39738.25129236891,
+        "p90_absolute_error_eur": 152463.8797680295
+      },
+      "baseline": {
+        "n": 12348,
+        "mae_eur": 103270.25068634596,
+        "median_absolute_error_eur": 64543.0,
+        "p90_absolute_error_eur": 235798.00000000003
+      }
+    },
+    "price_review_flag_True": {
+      "model": {
+        "n": 59,
+        "mae_eur": 387351.86036681227,
+        "median_absolute_error_eur": 292925.52960785874,
+        "p90_absolute_error_eur": 743587.3799513862
+      },
+      "baseline": {
+        "n": 59,
+        "mae_eur": 321801.3628813559,
+        "median_absolute_error_eur": 243318.0,
+        "p90_absolute_error_eur": 615905.0000000001
+      }
+    }
+  },
+  "prediction_min": 58017.71669660752,
+  "prediction_max": 1914738.3102123982,
+  "nonpositive_predictions": 0,
+  "holdout_evaluated": true,
+  "status": "experiment_not_deployed",
+  "serving_smoke_2026_11_30": {
+    "endpoint": "http://127.0.0.1:8000/predict",
+    "request": {
+      "commune_code": "78646",
+      "property_type": "apartment",
+      "built_area_m2": 72,
+      "main_rooms": 3,
+      "area_basis": "dvf_built",
+      "transaction_scope": "single_dwelling_full_ownership"
+    },
+    "results": [
+      {
+        "http_status": 200,
+        "seconds": 0.0065,
+        "prices_eur": [
+          526274.55,
+          498349.9
+        ]
+      },
+      {
+        "http_status": 200,
+        "seconds": 0.0041,
+        "prices_eur": [
+          526274.55,
+          498349.9
+        ]
+      },
+      {
+        "http_status": 200,
+        "seconds": 0.0063,
+        "prices_eur": [
+          526274.55,
+          498349.9
+        ]
+      },
+      {
+        "http_status": 200,
+        "seconds": 0.0041,
+        "prices_eur": [
+          526274.55,
+          498349.9
+        ]
+      },
+      {
+        "http_status": 200,
+        "seconds": 0.0046,
+        "prices_eur": [
+          526274.55,
+          498349.9
+        ]
+      }
+    ],
+    "median_seconds": 0.0046,
+    "max_seconds": 0.0065,
+    "conditions": "Five sequential local HTTP requests; already running API and loaded artifact; no cold-start control; no browser/proxy timing; hardware and energy cost not measured."
+  }
+}

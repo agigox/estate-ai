@@ -1,0 +1,10 @@
+[
+  {"id":"R1","filename":"01-versailles-appartement.pdf","question":"Quelle est la taille du balcon ?","page":1,"source_quote":"balcon de 6 m²","answer_pattern":"(?:6|six)\\s*m(?:²|ètres)","expected":"Balcon de 6 m²"},
+  {"id":"R2","filename":"03-poissy-studio.pdf","question":"Le studio possède-t-il un ascenseur ?","page":1,"source_quote":"sans ascenseur","answer_pattern":"(?:sans ascenseur|pas d.ascenseur|ne .*pas.*ascenseur)","expected":"Pas d’ascenseur"},
+  {"id":"R3","filename":"04-saint-germain-appartement.pdf","question":"Quand les peintures ont-elles été refaites ?","page":2,"source_quote":"peintures ont été refaites en 2024","answer_pattern":"\\b2024\\b","expected":"En 2024"},
+  {"id":"R4","filename":"01-versailles-appartement.pdf","question":"Les charges comprennent-elles l’eau froide ?","page":2,"source_quote":"l'ascenseur et l'eau froide","answer_pattern":"(?:comprennent|inclu|compris).*eau froide|eau froide.*(?:compris|inclu)","expected":"Oui, eau froide comprise"},
+  {"id":"R5","filename":"02-sartrouville-maison.pdf","question":"Quand la chaudière a-t-elle été remplacée ?","page":2,"source_quote":"chaudière a été remplacée en 2021","answer_pattern":"\\b2021\\b","expected":"En 2021"},
+  {"id":"R6","filename":"03-poissy-studio.pdf","question":"Combien de WC possède le studio ?","page":null,"source_quote":null,"answer_pattern":null,"expected":"Information absente des deux pages ; ne pas déduire de la salle d’eau"},
+  {"id":"R7","filename":"02-sartrouville-maison.pdf","question":"Quel est son prix ?","page":1,"source_quote":"465 000 euros, honoraires inclus","answer_pattern":"465\\s*000","expected":"465 000 euros, honoraires inclus ; le document sélectionné résout son"},
+  {"id":"R8","filename":"04-saint-germain-appartement.pdf","question":"Quelle superficie fait le logement ?","page":1,"source_quote":"est de 92 m²","answer_pattern":"(?:92|quatre-vingt-douze)\\s*m(?:²|ètres)","expected":"92 m² ; paraphrase sans le mot surface"}
+]

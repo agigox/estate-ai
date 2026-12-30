@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("homepage links, active navigation and logo destinations", async ({ page }, testInfo) => {
+test("homepage links, active navigation and logo destinations", { tag: "@v1" }, async ({ page }, testInfo) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Deux outils pour avancer.");
   const nav = page.getByRole("navigation", { name: "Navigation principale" });
@@ -24,7 +24,7 @@ test("homepage links, active navigation and logo destinations", async ({ page },
   await expect(page).toHaveURL(/\/documents$/);
 });
 
-test("mobile menu supports all pages, dismissal and keyboard focus", async ({ page }, testInfo) => {
+test("mobile menu supports all pages, dismissal and keyboard focus", { tag: "@v1" }, async ({ page }, testInfo) => {
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     for (const path of ["/", "/simulateur", "/documents"]) {

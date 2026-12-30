@@ -1,5 +1,7 @@
 # DVF regression 01 — validation experiment
 
+Update, 30 November 2026: frozen 2025 metrics reproduced without tuning; [aggregate report](dvf-holdout-2026-11-30.json) and [current evidence](local-evaluation.md). The bounded local API and Next.js simulator now exist; see the [serving contract](api-prototype-contract.md). Historical serving-next-step statements below refer to the earlier experiment, not today's implementation. Public deployment and production reliability remain unverified.
+
 Verified 2026-10-06 with scikit-learn 1.7.2. Experimental model, not deployed or persisted as a serving artifact.
 
 ## Frozen 2025 evaluation — completed

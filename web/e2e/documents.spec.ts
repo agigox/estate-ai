@@ -64,13 +64,26 @@ test("outage retry keeps inputs and missing information remains a normal result"
   await expect(page.getByLabel("Votre question", { exact: true })).toBeFocused();
 });
 
-test("real local API returns cited evidence through the Next proxy", async ({ page }) => {
+test("real API returns cited evidence through the Next proxy", { tag: "@v1" }, async ({ page }) => {
   test.setTimeout(150_000);
   await page.goto("/documents");
   await page.getByLabel("Document immobilier", { exact: true }).selectOption(filename);
   await page.getByLabel("Votre question", { exact: true }).fill("Combien de chambres possède l’appartement à Versailles ?");
   await page.getByRole("button", { name: "Poser la question" }).click();
   const result = page.getByRole("region", { name: "Réponse", exact: true });
-  await expect(result).toContainText("2 chambres", { timeout: 140_000 });
+  const reply = result.locator("p").first();
+  await expect(reply).toContainText(/(?:2|deux) chambres/i, { timeout: 140_000 });
+  await expect(reply).toContainText(filename);
+  await expect(reply).toContainText(/page 1\b/i);
   await expect(result).toContainText(`${filename} · page 1`);
+});
+
+test("real assistant abstains when the construction year is absent", { tag: "@v1" }, async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto("/documents");
+  await page.getByLabel("Document immobilier", { exact: true }).selectOption("02-sartrouville-maison.pdf");
+  await page.getByLabel("Votre question", { exact: true }).fill("En quelle année la maison à Sartrouville a-t-elle été construite ?");
+  await page.getByRole("button", { name: "Poser la question" }).click();
+  const result = page.getByRole("region", { name: "Information non trouvée" });
+  await expect(result.locator("p").first()).toHaveText("Je ne trouve pas cette information dans les extraits fournis.", { timeout: 140_000 });
 });

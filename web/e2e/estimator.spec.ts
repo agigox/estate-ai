@@ -26,24 +26,29 @@ test("initial state, keyboard access, required fields and explicit confirmations
   expect(requests).toBe(0);
 });
 
-test("real API prediction on desktop and mobile, no stale result after edits", async ({ page, request }, testInfo) => {
-  const backend = await request.post("http://127.0.0.1:8000/predict", { data: {
-    commune_code: "78646", property_type: "apartment", built_area_m2: 72, main_rooms: 3,
-    area_basis: "dvf_built", transaction_scope: "single_dwelling_full_ownership",
-  } });
-  expect(backend.ok()).toBeTruthy();
-  const reference = await backend.json();
+test("real API prediction on desktop and mobile, no stale result after edits", { tag: "@v1" }, async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/simulateur");
   await fillProperty(page);
+  const prediction = page.waitForResponse(response => new URL(response.url()).pathname === "/api/predict");
   await page.getByRole("button", { name: "Lancer les simulations" }).click();
+  const response = await prediction;
+  expect(response.status()).toBe(200);
+  // This reference case is frozen with the V1 artifact in docs/api-prototype-contract.md.
+  const prices = [526274.55, 498349.90];
+  expect(await response.json()).toMatchObject({
+    model_version: "dvf-demo-v1",
+    scenarios: [
+      { dependency_recorded: false, estimated_transaction_price_eur: prices[0] },
+      { dependency_recorded: true, estimated_transaction_price_eur: prices[1] },
+    ],
+  });
   const result = page.getByRole("region", { name: "Deux scénarios, un même bien" });
   await expect(result).toBeVisible();
   await expect(result).toBeFocused();
-  const prices = reference.scenarios.map((s: { estimated_transaction_price_eur: number }) =>
-    new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(s.estimated_transaction_price_eur));
-  await expect(result.locator("dd")).toHaveText(prices);
+  const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  await expect(result.locator("dd")).toHaveText(prices.map(price => euros.format(price)));
   await expect(result).toContainText("ni un intervalle de confiance");
   await page.screenshot({ path: testInfo.outputPath("desktop.png"), fullPage: true });
   for (const width of [390, 320]) {
@@ -78,7 +83,7 @@ test("pending state prevents duplicate requests; outage allows retry with preser
   await expect(page.getByRole("region", { name: "Deux scénarios, un même bien" })).toBeVisible();
 });
 
-test("real unsupported area is explained without displaying an estimate", async ({ page }) => {
+test("real unsupported area is explained without displaying an estimate", { tag: "@v1" }, async ({ page }) => {
   await page.goto("/simulateur");
   await fillProperty(page);
   await page.getByLabel("Surface bâtie (m²)", { exact: true }).fill("999999");

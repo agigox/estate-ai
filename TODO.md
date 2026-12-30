@@ -1,5 +1,16 @@
 # TODO
 
+## Current priorities — portfolio evidence, 2026-11-30
+
+- [x] Verify both local paths with 48 Python, 13 web and 12 browser tests, typecheck and build.
+- [x] Reproduce frozen DVF evaluation and preserve aggregate results in Git-ready documentation.
+- [x] Evaluate eight new RAG formulations without tuning; retain seven passes and the synonym retrieval failure.
+- [x] Prepare French Malt sheet, interview outline, two-minute demo, five real screenshots and startup commands.
+- [ ] Before changing retrieval, reserve new questions/documents distinct from the consumed cases; target paraphrases and irrelevant retrieved passages.
+- [ ] Evaluate authorized difficult/scanned/corrupt documents before claiming broader documentary coverage; OCR/upload remain unimplemented.
+- [ ] Verify external video/repository access before sharing links; agree a budget and publication scope before any public pilot.
+- Current evidence and remaining unknowns: `docs/local-evaluation.md`. Older postponed/open-decision lists below describe earlier checkpoints and are superseded where this verified section or code establishes implementation.
+
 ## Completed checkpoint — Guided RAG demo before deployment
 
 - [x] Publish the 85-second demo publicly on YouTube: https://youtu.be/GeeIf2HMI60.
@@ -52,7 +63,8 @@
 - [x] Update and visually verify current-product Figma for the DVF API, mobile layout, and loading/error/not-covered states; preserve North Star.
 - [x] Build the Next.js estimation flow against the API and Figma: empty initial values/unchecked acknowledgements, public commune catalog, area help, required fields, loading/refusal/retry and stale-result clearing.
 - [x] Verify real-model browser inference, mobile layout, keyboard behavior, and failure states: 7 web unit tests, 5 browser tests, typecheck/build, 31 root Python tests.
-- [ ] User review of the local frontend before deployment planning.
+- [x] Verify the production build locally through the browser with the real estimator, a cited PDF answer and a missing-information case. See [V1 release](docs/v1-release.md).
+- [ ] Obtain the owner's local UI sign-off and hosting/budget decision.
 - [ ] Agree hosting, cost, security, and teardown before deploying; verify an end-to-end prediction.
 - Milestone 05: in progress, paused; saved notebook contains only the toy DataFrame, later outputs are conversation-only.
 - Milestones 06–12: deferred (Generalization, Neural Networks, Embeddings, LLMs, Production ML, AutoML, Fairness).

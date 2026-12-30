@@ -1,5 +1,18 @@
 # Project Context
 
+## Portfolio evidence checkpoint — 2026-11-30
+
+- Repository-verified: both independent paths work locally; 48 Python tests, 13 web tests, typecheck, build and 12 browser tests passed. Existing uncommitted edits preserved.
+- Reproduced frozen 2025 DVF evaluation: 12,407 sales, model MAE €67,988.79 versus baseline €104,309.45; shareable aggregate report in `docs/dvf-holdout-2026-11-30.json`.
+- New RAG reserve formulations: 7/8 reviewed passes; R8 misses the surface synonym and abstains despite an available answer. No prompt/retrieval/model tuning. Same known fictional corpus; consumed set is now regression coverage.
+- Added evaluation runner/cases/raw evidence, French portfolio/interview sheet, two-minute local demo and five real screenshots. Current entry point: `docs/local-evaluation.md`.
+- Public deployment, external link availability, present Figma/Notion state and business adoption not verified in this iteration. No external writes, provisioning or commit. Earlier postponed architecture notes below are historical where implemented code supersedes them.
+
+## V1 release review — 2026-11-30
+
+- The built app on port 3003 passed local desktop/mobile checks against the real API. The Versailles simulator returned €526,274.55 and €498,349.90 in scenario order. The assistant cited page 1 for two bedrooms and abstained on the Sartrouville construction year.
+- The [release guide](docs/v1-release.md) records two costed Paris hosting options, trusted model checksums, release checks and teardown. The public URL and cloud behavior still need verification after a hosting decision.
+
 ## Latest checkpoint — 2026-11-26
 
 - Closed the RAG engineering milestone after the learner explained that Ollama sees only the passages selected by retrieval. A price passage does not supply the Versailles bedroom count even if the correct PDF contains it. Updated the English Notion milestone. Next, review the local interface and plan AWS hosting and cost.

@@ -17,12 +17,12 @@ In another terminal:
 ```bash
 cd web
 npm ci
-npm run dev
+APP_ORIGIN=http://127.0.0.1:3003 ./node_modules/.bin/next dev --hostname 127.0.0.1 --port 3003
 ```
 
-Open **http://127.0.0.1:3001**. Both services bind only to loopback. Use Ctrl+C in their terminals to stop them.
+Open **http://127.0.0.1:3003**. Port 3001 belongs to another application in this workspace. Both services bind only to loopback. Use Ctrl+C only in terminals you started to stop them.
 
-To run the built version, replace `npm run dev` with `npm run build` then `npm run start`.
+For the built version, run `npm run build`, then `APP_ORIGIN=http://127.0.0.1:3003 ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3003`. The default npm `dev`/`start` scripts still target 3001; use the explicit commands above here. See [current local evidence](../docs/local-evaluation.md) and [two-minute demo](../output/demo/README.md).
 
 ## Behavior and configuration
 
@@ -50,17 +50,19 @@ Provenance: DGFiP/DVF, 2023 department-78 source downloaded 2026-10-06, Licence 
 
 ## Verify
 
+Current verification, 30 November 2026: 13 web tests, TypeScript, production build and 12 browser tests pass; root Python suite has 48 passing tests. Counts in the older frontend implementation notes below are historical.
+
 ```bash
 npm run typecheck
 npm test
 npm run build
-# Start the API first; this starts/stops its own frontend on port 3001.
-npm run test:e2e
+# Start FastAPI, Ollama and the built frontend on 3003 first.
+npx playwright test --config playwright.documents.config.ts
 ```
 
 - Verified: 7 contract/proxy tests; 5 headed Chrome browser tests, including live inference, real area refusal, mocked outage/retry, malformed responses, required confirmations, keyboard focus, and stale-result clearing.
 - Desktop/mobile screenshots reviewed against Figma; no horizontal overflow at 390px or 320px. Additional surface help, 44px controls, and complete API notices are deliberate usability differences.
-- Browser tests require Google Chrome installed. They refuse to reuse another process on port 3001. Screenshots/traces are ignored under `test-results/`.
+- Browser tests require Google Chrome installed. The default `test:e2e` command targets 3001; do not use it while that port belongs to another application. The explicit configuration above tests the existing site on 3003. Screenshots/traces are ignored under `test-results/`.
 - Root Python suite: 31 passing tests. No model retraining or backend logic changes in this frontend step.
 
 ## Document assistant
@@ -77,4 +79,4 @@ APP_ORIGIN=http://127.0.0.1:3003 ./node_modules/.bin/next dev --hostname 127.0.0
 
 Open `http://127.0.0.1:3003/documents`. Start FastAPI on 8000 and Ollama on 11434 separately. `/health` checks the DVF artifact only.
 
-Verification: `npm test` (13 tests), `npm run typecheck`, `npm run build`. With the app already running on 3003 and the real backend/model available, run `npx playwright test --config playwright.documents.config.ts` for 11 assistant, simulator and navigation browser checks. These include active states, logo/CTA destinations, keyboard navigation, menu dismissal/focus restoration, resize-to-desktop dismissal and mobile layouts at 320px and 390px. Desktop/mobile homepage screenshots were reviewed. The original default Playwright config still targets 3001; do not use it while that port belongs to another application.
+Verification: `npm test` (13 tests), `npm run typecheck`, `npm run build`. With the app already running on 3003 and the real backend/model available, run `npx playwright test --config playwright.documents.config.ts` for all 12 browser checks. To check an existing release, set `ESTATEAI_BASE_URL` to its origin and run `npm run test:v1` for the six live checks. They include navigation at 320px and 390px, both real price scenarios, refusal of an unsupported surface, an answer with a citation and a missing-information response. The original default Playwright config still targets 3001; do not use it while that port belongs to another application.

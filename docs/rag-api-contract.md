@@ -1,5 +1,7 @@
 # Document assistant API — local prototype
 
+Current checkpoint: [30 November local evidence](local-evaluation.md) includes both implemented browser paths, 48 Python tests, 12 browser tests and a new 7/8 reserve-question result. Historical handoff items at the end of this page describe the 26 November stage; they are not the current completion checklist.
+
 Implemented and reviewed on 2026-11-26. This API answers questions about four fictional property PDFs. The Figma-based [Next.js frontend](../web/README.md) now serves `/documents` through its same-origin proxy. It does not estimate prices or modify the existing DVF simulator logic.
 
 ## Run locally
